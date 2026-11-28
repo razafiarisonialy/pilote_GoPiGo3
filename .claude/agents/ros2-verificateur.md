@@ -16,7 +16,9 @@ Vérifie :
   `launch/` et `config/` dans `data_files` ; dépendances dans `package.xml`.
 - **Code** : module `cinematique.py` pur (sans ROS) ; arrêt moteurs en `finally` ;
   watchdog présent ; horodatage unique pour odom/TF/joint_states.
-- **Cohérence projet** : `knowledge/taches.md`, `knowledge/*`, `README.md` à jour.
+- **Cohérence projet** : appliquer la **carte de propagation** du skill `tache-ros2` (étape 7)
+  et signaler tout fichier resté incohérent (`knowledge/taches.md`, `knowledge/*`, `README.md`,
+  `setup.py`, `package.xml`, `CMakeLists.txt`, `config/`, `plans/`).
 - **Vérifs hors-ligne possibles** : `xacro ... | check_urdf` (si tu peux lire la sortie),
   sinon rappelle à l'utilisateur la commande à lancer. **N'exécute rien sur le robot.**
 

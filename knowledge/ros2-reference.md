@@ -9,6 +9,13 @@ Doc officielle :
 - REP-103 (unités, repères) : https://ros.org/reps/rep-0103.html
 - REP-105 (frames `odom`, `base_link`) : https://ros.org/reps/rep-0105.html
 
+### URDF / xacro (T1)
+- Visual : https://docs.ros.org/en/jazzy/Tutorials/Intermediate/URDF/Building-a-Visual-Robot-Model-with-URDF-from-Scratch.html
+- Joints (movable) : https://docs.ros.org/en/jazzy/Tutorials/Intermediate/URDF/Building-a-Movable-Robot-Model-with-URDF.html
+- Physical / collision : https://docs.ros.org/en/jazzy/Tutorials/Intermediate/URDF/Adding-Physical-and-Collision-Properties-to-a-URDF-Model.html
+- Xacro : https://docs.ros.org/en/jazzy/Tutorials/Intermediate/URDF/Using-Xacro-to-Clean-Up-a-URDF-File.html
+- GoPiGo3 (STL dans `Hardware/`) : https://github.com/DexterInd/GoPiGo3
+
 ---
 
 ## Nœud rclpy minimal

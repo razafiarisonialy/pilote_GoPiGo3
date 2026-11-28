@@ -20,15 +20,18 @@ Sujet complet : `note/TP1_CFDL_GoPiGo3_sujet_v2.md` (local, non versionné).
 10. **README simple** : décrit le projet et ce qu'il y a à faire, avec liens ;
     pas le contenu des notes ni des exemples.
 11. **`note/` et `examples/` ne sont pas versionnés** et ne sont jamais supprimés.
-12. **Toujours à jour.** Dès qu'un élément change (code, donnée, décision), répercuter
-    la modification sur **tous** les fichiers concernés — `knowledge/taches.md`,
-    `knowledge/*`, `README.md`, `setup.py`, `package.xml` — pour qu'aucun fichier ne
+12. **Toujours à jour.** Dès qu'un élément change (code, donnée, décision, ajustement),
+    répercuter la modification sur **tous** les fichiers concernés en suivant la
+    **carte de propagation** (skill `tache-ros2`, étape 7), pour qu'aucun fichier ne
     reste incohérent.
+13. **Rien de superflu.** Réaliser **strictement selon la note** (le sujet du TP) :
+    ne rien ajouter qui n'y figure pas (dépendance, option, commande, fichier).
 
 ## Méthode par tâche (skill `tache-ros2`)
 
-Analyser l'existant → écrire `plans/TACHE-xx.md` (plan + impacts) → **faire valider** →
-réaliser → relire/vérifier → mettre à jour `knowledge/taches.md`.
+Analyser l'existant → **présenter la tâche + sa description** (avant tout plan) →
+écrire `plans/TACHE-xx.md` (plan + impacts) → **faire valider** → réaliser →
+relire/vérifier → propager la mise à jour (carte, étape 7 du skill).
 
 ## Stack
 

@@ -2,10 +2,13 @@
 
 ## Environnement
 
-- **Robot** : GoPiGo3 (Raspberry Pi, Ubuntu 24.04, ROS 2 Jazzy `ros-base`). Bus **SPI** vers la carte.
-- **Poste** : Ubuntu 24.04 + ROS 2 Jazzy `desktop`.
-- Poste et robot partagent le même `ROS_DOMAIN_ID` (numéro du robot) → découverte automatique.
-- Le **driver ne tourne que sur le robot** (accès SPI). L'odométrie aussi.
+- **Robot (Pi)** : GoPiGo3, Raspberry Pi, **Ubuntu Server 24.04** (sans écran), ROS 2 Jazzy **`ros-base`**. Bus **SPI** vers la carte.
+  **Le workspace `~/ros2_ws` (le projet) vit ici** : compilation et exécution de **tous** les nœuds sur le Pi.
+- **PC de visualisation** : ROS 2 installé (avec `rviz2`), **pour la visualisation seulement**. **Pas de workspace, aucune compilation.**
+- `ROS_DOMAIN_ID` **identique et déjà configuré** sur les deux → le PC voit sur le réseau les topics publiés par le Pi
+  (`/robot_description`, `/odom`, `/tf`, `/tf_static`).
+- RViz affiche le modèle **sans** que le PC lance de `robot_state_publisher` : c'est le Pi qui publie `/robot_description` et la TF (cf. Q18).
+- Le **driver, l'odométrie et la trajectoire tournent sur le Pi** (le package `gopigo3_driver` n'est présent que là).
 
 ## Workspace
 
