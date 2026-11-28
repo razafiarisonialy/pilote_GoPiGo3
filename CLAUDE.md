@@ -36,6 +36,7 @@ réaliser → relire/vérifier → mettre à jour `knowledge/taches.md`.
 - `gopigo3_description` : **ament_cmake** (URDF, launch, rviz).
 - `gopigo3_driver` : **ament_python** (nœuds, config, launch).
 - Détails : `knowledge/stack.md`, `knowledge/architecture.md`, `knowledge/gopigo3-api.md`.
+- Patterns ROS 2 (nœud, launch, setup.py, URDF, TF) : `knowledge/ros2-reference.md`.
 
 ## Suivi
 

@@ -40,6 +40,8 @@
 - Arbre visé : `odom → base_footprint → base_link → {roues, roue folle, laser}`.
 - `odom → base_footprint` publié par l'odométrie ; le reste par `robot_state_publisher`.
 
+> Patterns de code ROS 2 (nœud, launch, `setup.py`, URDF/xacro, TF) : `ros2-reference.md`.
+
 ## Outils à installer (poste)
 
 ```
