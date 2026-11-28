@@ -1,0 +1,15 @@
+# Notes de cours et exemples : non versionnés (règle 15)
+note/
+examples/
+
+# ROS 2 / colcon
+build/
+install/
+log/
+
+# Python
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
