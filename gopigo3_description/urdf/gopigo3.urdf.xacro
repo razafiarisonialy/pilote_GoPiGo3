@@ -1,0 +1,95 @@
+<?xml version="1.0"?>
+<robot name="gopigo3" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- Dimensions (m) : valeurs de départ, à ajuster par mesure (Q2) et étalonnage (T7) -->
+  <xacro:property name="wheel_radius" value="0.03325"/>
+  <xacro:property name="wheel_separation" value="0.117"/>
+  <xacro:property name="wheel_width" value="0.025"/>
+  <xacro:property name="chassis_length" value="0.24"/>
+  <xacro:property name="chassis_width" value="0.12"/>
+  <xacro:property name="chassis_height" value="0.05"/>
+  <xacro:property name="chassis_offset_x" value="0.0"/>
+  <xacro:property name="chassis_offset_z" value="0.0"/>
+  <xacro:property name="caster_offset_x" value="-0.065"/>
+  <xacro:property name="caster_radius" value="0.010"/>
+  <xacro:property name="laser_offset_x" value="0.0"/>
+  <xacro:property name="laser_offset_z" value="0.0"/>
+  <xacro:property name="laser_size_x" value="0.05"/>
+  <xacro:property name="laser_size_y" value="0.05"/>
+  <xacro:property name="laser_size_z" value="0.07"/>
+
+  <link name="base_footprint"/>
+
+  <link name="base_link">
+    <visual>
+      <origin xyz="${chassis_offset_x} 0 ${chassis_offset_z}" rpy="0 0 0"/>
+      <geometry>
+        <box size="${chassis_length} ${chassis_width} ${chassis_height}"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="${chassis_offset_x} 0 ${chassis_offset_z}" rpy="0 0 0"/>
+      <geometry>
+        <box size="${chassis_length} ${chassis_width} ${chassis_height}"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="base_footprint_joint" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 ${wheel_radius}" rpy="0 0 0"/>
+  </joint>
+
+  <!-- Roues gauche et droite produites par une seule macro -->
+  <xacro:macro name="roue" params="cote reflect">
+    <link name="wheel_${cote}_link">
+      <visual>
+        <origin xyz="0 0 0" rpy="${pi/2} 0 0"/>
+        <geometry>
+          <cylinder radius="${wheel_radius}" length="${wheel_width}"/>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="wheel_${cote}_joint" type="continuous">
+      <parent link="base_link"/>
+      <child link="wheel_${cote}_link"/>
+      <origin xyz="0 ${reflect * wheel_separation / 2} 0" rpy="0 0 0"/>
+      <axis xyz="0 1 0"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:roue cote="left" reflect="1"/>
+  <xacro:roue cote="right" reflect="-1"/>
+
+  <link name="caster_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <sphere radius="${caster_radius}"/>
+      </geometry>
+    </visual>
+  </link>
+
+  <joint name="caster_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="caster_link"/>
+    <origin xyz="${caster_offset_x} 0 ${caster_radius - wheel_radius}" rpy="0 0 0"/>
+  </joint>
+
+  <link name="laser">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="${laser_size_x} ${laser_size_y} ${laser_size_z}"/>
+      </geometry>
+    </visual>
+  </link>
+
+  <joint name="laser_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="laser"/>
+    <origin xyz="${laser_offset_x} 0 ${laser_offset_z}" rpy="0 0 0"/>
+  </joint>
+
+</robot>
