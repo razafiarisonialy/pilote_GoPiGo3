@@ -1,0 +1,16 @@
+gopigo3_driver:
+  ros__parameters:
+    wheel_radius: 0.03325
+    wheel_separation: 0.117
+    max_wheel_speed: 600.0
+    cmd_timeout: 0.5
+    watchdog_rate: 20.0
+
+gopigo3_odometry:
+  ros__parameters:
+    wheel_radius: 0.03325
+    wheel_separation: 0.117
+    rate: 20.0
+    odom_frame: odom
+    base_frame: base_footprint
+    publish_tf: true
