@@ -43,7 +43,7 @@ Dans [`config/gopigo3.yaml`](../gopigo3_driver/config/gopigo3.yaml) (lus par les
 | Paramètre | Valeur | Nœud(s) | Rôle |
 |---|---|---|---|
 | `wheel_radius` | 0,03325 m | driver, odometry | conversion roue ↔ twist |
-| `wheel_separation` | 0,117 m | driver, odometry | idem (rotation) |
+| `wheel_separation` | 0,1156 m (étalonné ; nominal 0,117) | driver, odometry | idem (rotation) |
 | `max_wheel_speed` | 600,0 deg/s | driver | saturation des consignes roue |
 | `cmd_timeout` | 0,5 s | driver | watchdog `/cmd_vel` (arrêt si plus de consigne) |
 | `watchdog_rate` | 20,0 Hz | driver | fréquence de vérification du watchdog |
@@ -60,5 +60,10 @@ Dans [`config/gopigo3.yaml`](../gopigo3_driver/config/gopigo3.yaml) (lus par les
 
 ## Étalonnage (T7)
 
-Valeurs **effectives** (rayon, entraxe corrigés) à mesurer sur le robot et à reporter dans
-`config/gopigo3.yaml` **et** dans ce tableau. Démarche et tableaux : [etalonnage-t7.md](etalonnage-t7.md).
+Valeurs **effectives** mesurées sur le robot réel (2026-12-19) et reportées dans
+`config/gopigo3.yaml`. Démarche et tableaux détaillés : [etalonnage-t7.md](etalonnage-t7.md).
+
+| Paramètre | Nominal (gopigo3.py) | Effectif (étalonné) | Méthode / réserve |
+|---|---|---|---|
+| `wheel_radius` | 0,03325 m | **0,03325 m** (inchangé) | ligne 1 m ×3 : mesures trop dispersées (essai 1 ⇒ rayon déjà bon), +11 % non retenu |
+| `wheel_separation` | 0,117 m | **0,1156 m** | rotation 2 tours ×2 sens : θodom/θréel = 0,988 → e·0,988 |
