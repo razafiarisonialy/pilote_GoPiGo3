@@ -43,6 +43,14 @@ Analyse :
 cd ~/ros2_ws/src/pilote_GoPiGo3/ellipse_scripts && python3 analyse_ruban.py essais_ruban.csv
 ```
 
+**Ajustement (fusion de `main`, T7)** : l'odométrie du pilote passe à `wheel_separation` =
+0,1156 (rayon inchangé). Essais 1–2 relevés avec 0,117, essais 3–5 avec 0,1156 après rebuild.
+Effet sur σy prédit ≈ 1 % (σy ∝ 1/b) : négligeable devant l'incertitude de 5 essais (~35 %).
+Analyse avec l'entraxe étalonné :
+```bash
+cd ~/ros2_ws/src/pilote_GoPiGo3/ellipse_scripts && python3 analyse_ruban.py essais_ruban.csv 1e-4 0.1156
+```
+
 ## Attendu
 - σy prédit ≈ 7 cm pour 1 m (bruit 1e-4) ; σx ≈ 0,7 cm.
 - Ellipse compatible si `s_y` est du même ordre que σy ; avec 5 essais, un écart-type n'est
