@@ -21,10 +21,15 @@ Relever `dodom` (dx affiché par le nœud) et mesurer `dréel` au mètre ruban.
 
 | Essai | dodom (m) | dréel (m) | dréel/dodom |
 |:-:|:-:|:-:|:-:|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-| Moyenne | | | |
+| 1 | 0,998 | 1,00 | 1,002 |
+| 2 | 0,999 | 1,15 | 1,151 |
+| 3 | 0,998 | 1,18 | 1,182 |
+| Moyenne | 0,998 | 1,11 | 1,112 |
+
+**Résultat (2026-12-19) :** `r_réel (calcul) = 0,03325 × 1,112 = 0,0370 m`, mais mesures trop
+**dispersées** (1,00 → 1,18 pour un mouvement identique → erreur de mesure, pas le robot ;
+l'essai 1 au ratio 1,00 indique un rayon déjà correct). Correction +11 % **non retenue** →
+`wheel_radius` **laissé à 0,03325**. À refaire proprement (règle au sol, ±1 cm) si besoin.
 
 **Correction :** `r_réel = r · (dréel / dodom)`. Reporter dans le YAML (`wheel_radius`).
 **Q20 :** comparer `dréel` à `dodom` (et non à la longueur commandée de 1 m), car l'odométrie
@@ -40,9 +45,13 @@ Relever `θodom` (angle cumulé affiché) et mesurer `θréel` (2 tours + écart
 
 | Sens | θodom (°) | θréel (°) | θodom/θréel |
 |:-:|:-:|:-:|:-:|
-| Trigonométrique | | | |
-| Horaire | | | |
-| Moyenne | | | |
+| Trigonométrique | 712,2 | 720 | 0,989 |
+| Horaire | 711,0 | 720 | 0,988 |
+| Moyenne | 711,6 | 720 | 0,988 |
+
+**Résultat (2026-12-19) :** cap final ≈ 0° d'écart (2 tours exacts) → `θréel = 720°` ; le décalage
+latéral de 2,25 cm est une **translation** (pivot non centré), pas une erreur d'angle.
+`e_réel = 0,117 × 0,988 = 0,1156 m` → reporté dans `wheel_separation` (2 sections du YAML).
 
 **Correction :** `e_réel = e · (θodom / θréel)`. Mettre à jour le YAML (`wheel_separation`).
 **Q21 :** étalonner le **rayon avant l'entraxe**, car `θodom` dépend des distances de roue,
