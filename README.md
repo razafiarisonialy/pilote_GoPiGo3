@@ -77,6 +77,7 @@ ros2 launch gopigo3_description display.launch.py
 
 ## Liens
 
+- Valeurs centralisées du projet (cotes, paramètres, mesures Q2) : [`knowledge/mesures.md`](knowledge/mesures.md)
 - Matériel et bibliothèque GoPiGo3 : https://github.com/DexterInd/GoPiGo3
 - ROS 2 Jazzy : https://docs.ros.org/en/jazzy
 

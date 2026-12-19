@@ -31,3 +31,5 @@
 - 2026-12-12 — T5 réalisée : `config/gopigo3.yaml` + `launch/bringup.launch.py` (rsp + driver + odometry) ; `launch/` et `config/` installés via `data_files` dans `setup.py`.
 - 2026-12-12 — T6 réalisée : `trajectoire_node.py` (ligne/rotation/carre en boucle ouverte, bilan dx/dy + angle cumulé, arrêt autonome) ; exécutable `trajectoire` dans `setup.py`. Tout le code des nœuds est écrit (T2→T6).
 - 2026-12-12 — T7 : fiche méthode d'étalonnage `knowledge/etalonnage-t7.md` (démarche, tableaux Q20–Q24, formules de correction). Mesures et compte rendu à faire sur le robot.
+- 2026-12-19 — T1/Q2 : cotes mesurées sur la CAO Onshape reportées dans `urdf/gopigo3.urdf.xacro` — `chassis_length` 0.24→0.214, `chassis_width` 0.12→0.10 (plaque de base). Rayon/entraxe laissés à `gopigo3.py` (CAO plus petite, non retenue) ; `caster_radius` 0.010 confirmé. Voir ajustement dans `plans/TACHE-01-urdf.md`.
+- 2026-12-19 — Ajout de `knowledge/mesures.md` : référence centrale des valeurs du projet (tableau Q2 « Votre mesure », paramètres YAML, constantes gopigo3.py). Référencé depuis `CLAUDE.md` et `README.md`.

@@ -39,6 +39,7 @@ relire/vérifier → propager la mise à jour (carte, étape 7 du skill).
 - `gopigo3_description` : **ament_cmake** (URDF, launch, rviz).
 - `gopigo3_driver` : **ament_python** (nœuds, config, launch).
 - Détails : `knowledge/stack.md`, `knowledge/architecture.md`, `knowledge/gopigo3-api.md`.
+- **Valeurs du projet** (cotes, paramètres, mesures Q2) centralisées : `knowledge/mesures.md`.
 - Patterns ROS 2 (nœud, launch, setup.py, URDF, TF) : `knowledge/ros2-reference.md`.
 
 ## Suivi

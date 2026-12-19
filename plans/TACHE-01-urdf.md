@@ -94,3 +94,17 @@ ros2 run tf2_ros tf2_echo base_footprint laser
 - Les cotes sont des **valeurs de départ** : Q2 (mesure robot) et l'étalonnage (T7) les ajusteront.
 - Décision D3 impacte seulement **où** on lance la visualisation, pas le contenu des fichiers.
 - Débloque T5 (le bringup réutilise l'URDF) ; indépendant de T2.
+
+## Ajustement (Q2 — mesures CAO Onshape, 2026-12-19)
+
+Cotes mesurées sur la CAO de l'utilisateur et reportées dans `urdf/gopigo3.urdf.xacro` :
+| Propriété | Avant (ordre de grandeur) | Après (mesure CAO) |
+|-----------|---------------------------|--------------------|
+| chassis_length | 0.24 | **0.214** (plaque de base, 214,1 mm) |
+| chassis_width  | 0.12 | **0.10** (plaque de base, ~100 mm) |
+
+- `wheel_radius` (0.03325) et `wheel_separation` (0.117) **inchangés** : ils viennent de `gopigo3.py`
+  (autoritatif pour la cinématique). La CAO donne un pneu Ø 59,7 mm (r 0.0298) — reconstruction
+  approximative, **non retenue**.
+- `caster_radius` (0.010) **confirmé** par la CAO (dôme de révolution, base ~20 mm).
+- `wheel_width` (0.025), `chassis_height` (0.05), offsets : conservés (non mesurés proprement / dépendants de l'assemblage).
