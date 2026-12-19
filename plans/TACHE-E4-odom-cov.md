@@ -51,6 +51,10 @@ Lecture des valeurs : `ros2 topic echo /odom_cov --once --field pose.covariance`
 Vigilance : maintenir la touche enfoncée dans teleop (le driver s'arrête après 0,5 s sans
 commande) ; descendre la vitesse linéaire de 0,5 vers ~0,1 m/s (touche `x` : −10 % par appui).
 
+**Ajustement (fusion de `main`, T7)** : le pilote utilise désormais `wheel_separation` = 0,1156.
+Pour toute nouvelle mesure, lancer `odom_cov.py` avec `-p entraxe:=0.1156` (même entraxe que
+l'odométrie). Les résultats E1–E4 ci-dessous ont été relevés avec 0,117.
+
 ## Prédictions (calculées avec `covariance.py`, bruit 1e-4, b = 0,117)
 
 | Expérience | σx prédit | σy prédit | σθ prédit |
