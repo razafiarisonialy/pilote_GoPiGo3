@@ -58,7 +58,9 @@ sudo apt install python3-matplotlib
 Partie 4 : nœud pilote, `odom_cov.py` et `teleop_twist_keyboard` sur le **Pi**
 (teleop installé : `sudo apt install ros-jazzy-teleop-twist-keyboard`) ; `rviz2` sur le **PC**.
 PC sous **WSL2** : la découverte DDS exige le réseau en mode miroir (`.wslconfig` →
-`networkingMode=mirrored`) et `ROS_DOMAIN_ID=200` comme sur le Pi.
+`networkingMode=mirrored`, fichier nommé exactement `.wslconfig`) et `ROS_DOMAIN_ID=200` comme
+sur le Pi. Si le daemon ROS ne répond plus (`Connection timed out`) : `pkill -f _ros2_daemon` et
+`ros2 topic list --no-daemon --spin-time 5`.
 
 Vérification URDF sans lancer ROS :
 ```

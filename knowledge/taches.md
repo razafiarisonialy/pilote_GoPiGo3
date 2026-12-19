@@ -20,7 +20,8 @@
 | **E1** | Partie 1 : le robot sur un rail | `ellipse_scripts/etape1_rail.py` | Q3–Q6 | ✅ |
 | **E2** | Partie 2 : le robot qui roule tout droit | `ellipse_scripts/etape2_ligne.py` | Q7–Q15 | ✅ |
 | **E3** | Partie 3 : le cas général | `ellipse_scripts/covariance.py` | Q16–Q26 | ✅ |
-| **E4** | Partie 4 : nœud odom_cov + RViz2 (et Partie 0) | `ellipse_scripts/odom_cov.py` | Q1–Q2, Q27–Q33 | 🔒 (code fait, robot requis) |
+| **E4** | Partie 4 : nœud odom_cov + RViz2 (et Partie 0) | `ellipse_scripts/odom_cov.py` | Q1–Q2, Q27–Q33, Q36–Q37 | ✅ |
+| **E5** | Partie 5 (★) : confronter l'ellipse au ruban | `ellipse_scripts/essais_ruban.csv` | Q34–Q35 | 🔒 (essais robot en cours) |
 
 ## Notes de dépendances
 
@@ -48,3 +49,7 @@
 - 2026-12-19 — E3 réalisée : `jacobiennes` (Q20, Q21, Q22 version exacte), `propager` (Q23), `covariance_ros` (Q24) dans `covariance.py` ; réponses papier dans `plans/TACHE-E3-cas-general.md`. À vérifier : `test_covariance.py` et `predictions.py`.
 - 2026-12-19 — E3 vérifiée par l'utilisateur : `test_covariance.py` tous OK (Fu exacte), `predictions.py` conforme au plan.
 - 2026-12-19 — E4 réalisée (code) : propagation (Q27) et `pose.covariance` (Q28) dans `odom_cov.py` ; lancement Pi (pilote + odom_cov) / PC (teleop + RViz2) noté dans `knowledge/stack.md` ; prédictions E1–E4 et réponses dans `plans/TACHE-E4-odom-cov.md`. Expériences E1–E4 à faire sur le robot.
+- 2026-12-19 — E4 sur robot : E1 relevée (σx 0,72 cm, σy 7,44 cm, σθ 7,08° pour ~1,04 m) conforme au modèle ; E2 : covariance inchangée après l'arrêt ; E3 : rotation sur place → axes inchangés, σθ 5,72→5,99° ; E4 (L) : ellipse 5,9 × 19,0 cm allongée selon x, conforme qualitativement (trajet plus long que prévu). Q33 : σy 15,85 cm pour ~1,09 m (×2 confirmé). Reste : capture RViz2 (livrable), Partie 5 facultative. Piège noté : un pilote orphelin après coupure SSH doublait `/odom`.
+- 2026-12-19 — Synthèse Q36–Q37 rédigée dans `plans/TACHE-E4-odom-cov.md`.
+- 2026-12-19 — Capture RViz2 après E4 (trajet en L) réalisée par l'utilisateur : ellipses allongées selon y sur le 1er segment, selon x après le virage.
+- 2026-12-19 — E5 : plan `plans/TACHE-E5-ruban.md` validé ; 5 essais au ruban à réaliser par l'utilisateur.
