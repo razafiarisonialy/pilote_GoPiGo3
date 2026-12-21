@@ -3,7 +3,7 @@
 <package format="3">
   <name>gopigo3_description</name>
   <version>0.0.0</version>
-  <description>TODO: Package description</description>
+  <description>Modèle URDF du GoPiGo3, affichage RViz2 et arbre TF.</description>
   <maintainer email="pi@todo.todo">pi</maintainer>
   <license>Apache-2.0</license>
 
@@ -13,6 +13,8 @@
   <exec_depend>robot_state_publisher</exec_depend>
   <exec_depend>joint_state_publisher_gui</exec_depend>
   <exec_depend>rviz2</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
 
   <test_depend>ament_lint_auto</test_depend>
   <test_depend>ament_lint_common</test_depend>

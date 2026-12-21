@@ -23,6 +23,17 @@
 | **E4** | Partie 4 : nœud odom_cov + RViz2 (et Partie 0) | `ellipse_scripts/odom_cov.py` | Q1–Q2, Q27–Q33, Q36–Q37 | ✅ |
 | **E5** | Partie 5 (★) : confronter l'ellipse au ruban | `ellipse_scripts/essais_ruban.csv` | Q34–Q35 | 🔒 (essais robot en cours) |
 
+## Soutenance (fiche étudiants CFDL)
+
+| Tâche | Objet | Fichiers cibles | Points visés | État |
+|-------|-------|-----------------|--------------|------|
+| **S1** | Covariance dans `/odom` et arrêt propre | `covariance.py`, `odometry_node.py`, `driver_node.py`, `config/gopigo3.yaml` | D1, D3, Q | 🟡 (code écrit ; à vérifier sur le robot) |
+| **S2** | Configuration RViz de soutenance, description des packages | `rviz/soutenance.rviz`, `package.xml`, `setup.py`, `README.md` | D2, D3, Q | 🟡 (réalisé ; à vérifier sur le robot) |
+| **S3** | Hokuyo : position dans l'URDF et mesure avec covariance | — | D4 | 🟡 (réalisé par un autre membre du groupe) |
+| **S4** | EKF `robot_localization` : fusion odométrie + Hokuyo, `/odometry/filtered` | — | D4 | 🟡 (réalisé par un autre membre du groupe) |
+| **S5** | Un launch par démonstration (D1 à D3) | `launch/demo_ligne`, `d1_pilotage`, `d2_odometrie`, `d3_covariance` | D1, D2, D3, Q | 🟡 (réalisé ; à vérifier sur le robot) |
+| **S7** | Speech de soutenance | `knowledge/soutenance-speech.md` | Q | 🟡 (texte écrit ; mesures et D4 à compléter) |
+
 ## Notes de dépendances
 
 - T3, T4, T6 dépendent de **T2** (cinématique).
@@ -57,3 +68,8 @@
 - 2026-12-19 — Capture RViz2 après E4 (trajet en L) réalisée par l'utilisateur : ellipses allongées selon y sur le 1er segment, selon x après le virage.
 - 2026-12-19 — E5 : plan `plans/TACHE-E5-ruban.md` validé ; 5 essais au ruban à réaliser par l'utilisateur.
 - 2026-12-19 — Fusion de `main` (T7 : `wheel_separation` 0,1156) dans `feat/tp-ellipse-odometrie` ; conflit de journal résolu (les deux blocs gardés). TP ellipse : `odom_cov` à lancer avec `entraxe:=0.1156` désormais (notes dans TACHE-E4 et TACHE-E5).
+- 2026-12-22 — S1 (soutenance) : code écrit. `/odom` publie `pose.covariance` et `twist.covariance` (module `covariance.py`, paramètre `bruit` = 1e-4) ; `rclpy.try_shutdown()` dans le driver et l'odométrie. Contrôlé sur PC avec un faux `gopigo3` ; reste la vérification sur le robot (`plans/TACHE-S1-covariance-odom.md`).
+- 2026-12-22 — S2 : plan ajusté (laser et Hokuyo confiés à un autre membre du groupe ; deux fichiers RViz conservés). S7 : speech écrit dans `knowledge/soutenance-speech.md`, partie D4 en trame.
+- 2026-12-22 — S2 réalisée : `rviz/soutenance.rviz` (Fixed Frame `odom`, `/odom` en violet, `/odometry/filtered` en vert, ellipses à 95 %), descriptions des packages, README (modèle seul / robot réel). Contrôlée sur PC avec une odométrie simulée : chargement sans erreur, abonnements et arbre TF corrects ; aspect à l'écran à vérifier par l'utilisateur.
+- 2026-12-22 — S5 réalisée : `demo_ligne.launch.py` (bringup, attente de 3 s, ligne droite) et `d1`, `d2`, `d3` ; `launch` et `launch_ros` déclarés ; README et speech complétés, sans rien enlever (demande de l'utilisateur). Contrôlée sur PC avec un faux `gopigo3` ; reste la vérification sur le robot.
+- 2026-12-22 — S7 : fiche d'entraînement aux questions individuelles, `knowledge/soutenance-questions.md` (22 questions, commandes du jury) ; réponses sur la fusion et résultats de mesure à compléter.
