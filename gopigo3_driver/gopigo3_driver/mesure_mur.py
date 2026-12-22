@@ -15,7 +15,7 @@ class MesureMur(Node):
     def __init__(self):
         super().__init__('mesure_mur')
         self.declare_parameter('distance_mur', 2.50)  # D (m), au metre ruban
-        self.declare_parameter('x_laser', 0.08)       # laser dans base_link (m)
+        self.declare_parameter('x_laser', 0.07)       # laser dans base_link (m)
         self.declare_parameter('demi_fenetre', 20.0)  # degres
         self.declare_parameter('var_x', 0.0)          # m^2 (exercice 5)
         self.declare_parameter('var_theta', 0.0)      # rad^2 (exercice 5)
