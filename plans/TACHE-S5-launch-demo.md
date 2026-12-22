@@ -6,6 +6,10 @@
 ajoute sans rien enlever. Le speech garde donc ses commandes d'avance, et les launch s'y ajoutent. Reste la
 vérification sur le robot.
 
+**Ajustement (2026-12-22, demande de l'utilisateur)** : D1 montre aussi la rotation. `d1_pilotage.launch.py`
+n'inclut plus `demo_ligne` : il lance `bringup`, puis enchaîne trois trajectoires, chacune démarrant à la fin de la
+précédente : ligne de 0,5 m, un tour à gauche (`sens` = 1), un tour à droite (`sens` = -1). Nœuds inchangés.
+
 ## Objectif
 Lancer chaque démonstration avec **une seule commande** sur le Pi, pour D1, D2 et D3. D4 est réalisée par un
 autre membre du groupe.

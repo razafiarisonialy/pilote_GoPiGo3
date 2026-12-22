@@ -15,3 +15,16 @@ gopigo3_odometry:
     odom_frame: odom
     base_frame: base_footprint
     publish_tf: true
+
+mesure_mur:
+  ros__parameters:
+    distance_mur: 2.50
+    x_laser: 0.045
+    var_x: 0.0
+    var_theta: 0.0
+    actif: false
+
+urg_node:
+  ros__parameters:
+    serial_port: /dev/ttyACM0
+    laser_frame_id: laser

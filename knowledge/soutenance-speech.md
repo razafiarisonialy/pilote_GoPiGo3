@@ -15,13 +15,13 @@ Ce qui est entre **[crochets]** est à compléter avec vos mesures. Ne pas lire 
 **Avant de commencer** (3 min d'installation) : robot au sol sur sa marque, mètre ruban déplié, `bringup` lancé,
 RViz ouvert, commandes déjà tapées dans les terminaux.
 
-**Avec les launch de démonstration** (`d1`, `d2`, `d3`) : ne pas lancer `bringup` avant, car chacun le démarre
+**Avec les launch de démonstration** (`d1`, `d2`, `d3`, `d4`) : ne pas lancer `bringup` avant, car chacun le démarre
 lui-même. Le robot part environ 3,5 s après la commande. Entre deux : Ctrl-C, robot sur sa marque, puis **Reset**
 dans RViz.
 
 - Terminal 1 : les launch. Terminal 2 : les commandes `ros2 topic …`, pendant que le launch tourne.
 - Laisser `d1` actif pendant que B présente le modèle et l'arbre TF : sans lui, RViz n'a plus de données.
-- Faire Ctrl-C et replacer le robot **juste avant** de lancer `d2`, puis juste avant `d3`.
+- Faire Ctrl-C et replacer le robot **juste avant** de lancer `d2`, puis juste avant `d3` et juste avant `d4`.
 
 ---
 
@@ -39,7 +39,8 @@ dans RViz.
 > Notre projet contient deux packages. `gopigo3_description` décrit le robot. `gopigo3_driver` le fait bouger.
 > Tout se lance avec un seul fichier launch.
 >
-> Je lui demande d'avancer de 50 centimètres, à 10 centimètres par seconde.
+> Je lui demande d'avancer de 50 centimètres, à 10 centimètres par seconde, puis de faire un tour à gauche et un
+> tour à droite.
 
 **Faire :**
 ```bash
@@ -51,10 +52,20 @@ Ou en une seule commande, si `bringup` n'est **pas** déjà lancé :
 source ~/ros2_ws/install/setup.bash && ros2 launch gopigo3_driver d1_pilotage.launch.py
 ```
 
-> Il avance, puis il s'arrête tout seul.
->
+> Il avance, il tourne à gauche, puis à droite, et il s'arrête tout seul.
+
+**Avec `d1`**, les deux tours s'enchaînent seuls (environ 40 s en tout). **Avec `bringup`**, les lancer à la main :
+```bash
+ros2 run gopigo3_driver trajectoire --ros-args -p forme:=rotation -p tours:=1.0 -p sens:=1
+```
+```bash
+ros2 run gopigo3_driver trajectoire --ros-args -p forme:=rotation -p tours:=1.0 -p sens:=-1
+```
+
 > Voici ce qui se passe. Le nœud `trajectoire` publie un message `Twist` sur `/cmd_vel`. Nous utilisons deux
-> champs : `linear.x`, la vitesse vers l'avant, et `angular.z`, la vitesse de rotation.
+> champs : `linear.x`, la vitesse vers l'avant, et `angular.z`, la vitesse de rotation. Pour la ligne droite, seul
+> `linear.x` était utilisé. Pour les tours, seul `angular.z` : positif, le robot tourne à gauche ; négatif, il tourne
+> à droite. Les deux roues tournent alors en sens opposé.
 >
 > Le driver reçoit ce message. Il calcule la vitesse de chaque roue avec le rayon et l'entraxe, puis il
 > l'envoie aux moteurs.
@@ -158,14 +169,21 @@ ros2 topic echo /odom --once --full-length --field pose.covariance
 > `robot_localization`. Il fait deux choses : il **prédit** la position avec les roues, puis il la **corrige**
 > avec le laser. Il fait davantage confiance à la mesure la plus précise.
 
-**Faire :** montrer le fichier de configuration de l'EKF, puis lancer l'EKF. **[commande]**
+**Faire :** montrer le fichier de configuration de l'EKF, puis lancer D4 (robot sur sa marque,
+face au mur ; avant : Ctrl-C sur `d3`, puis **Reset** dans RViz). Le robot avance de 1 m et l'ellipse verte grandit.
+```bash
+source ~/ros2_ws/install/setup.bash && ros2 launch gopigo3_driver d4_fusion.launch.py
+```
 
 > Dans la configuration, nous prenons **[… des roues]** et **[… du laser]**.
 >
 > La mesure du laser a sa propre incertitude : **[… cm]**. Nous l'avons choisie parce que **[exemple : robot
 > immobile, 100 mesures, écart-type observé]**.
 
-**Faire :** avancer, puis activer la mesure du Hokuyo. **[commande]**
+**Faire :** une fois le robot arrêté, activer la mesure du Hokuyo (terminal 2).
+```bash
+source ~/ros2_ws/install/setup.bash && ros2 param set /mesure_mur actif true
+```
 
 > Regardez l'ellipse verte, celle du filtre. Au moment où la mesure du laser arrive, elle rétrécit. Le robot
 > sait de nouveau mieux où il est.
