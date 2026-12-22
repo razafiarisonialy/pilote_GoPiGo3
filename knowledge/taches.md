@@ -28,6 +28,16 @@ Sujet : `note/TP_CFDL5_localisation_mur_GoPiGo3 aude_ialy.md`. Plans : `plans/TA
 Dépendances TP5 : T9 dépend de T8 (x_laser) ; T11 dépend de T9 et T10 ; T12 dépend de T11.
 Expériences (Ex8–9) et questions Q1–Q24 : relevés sur le robot réel (côté utilisateur).
 
+## TP ellipse (CFDL4) — `ellipse_scripts/`
+
+| Tâche | Objet | Fichiers cibles | Questions | État |
+|-------|-------|-----------------|-----------|------|
+| **E1** | Partie 1 : le robot sur un rail | `ellipse_scripts/etape1_rail.py` | Q3–Q6 | ✅ |
+| **E2** | Partie 2 : le robot qui roule tout droit | `ellipse_scripts/etape2_ligne.py` | Q7–Q15 | ✅ |
+| **E3** | Partie 3 : le cas général | `ellipse_scripts/covariance.py` | Q16–Q26 | ✅ |
+| **E4** | Partie 4 : nœud odom_cov + RViz2 (et Partie 0) | `ellipse_scripts/odom_cov.py` | Q1–Q2, Q27–Q33, Q36–Q37 | ✅ |
+| **E5** | Partie 5 (★) : confronter l'ellipse au ruban | `ellipse_scripts/essais_ruban.csv` | Q34–Q35 | 🔒 (essais robot en cours) |
+
 ## Notes de dépendances
 
 - T3, T4, T6 dépendent de **T2** (cinématique).
@@ -58,3 +68,14 @@ Expériences (Ex8–9) et questions Q1–Q24 : relevés sur le robot réel (côt
 - 2026-12-19 — TP5/T11 réalisée (code) : `config/ekf_mur.yaml` (annexe B complétée) — `odom0_config` = vitesses (vx,vy,vyaw), `pose0_config` = x+yaw (pas y), `Q_X=5e-4`, `Q_Y=5e-4`, `Q_YAW=0.146`, `S0_YAW=0.01`, `base_link_frame=base_footprint`. Installé via `data_files` existant. Valeurs Q/S0 à confirmer avec relevé CFDL4/Ex5.
 - 2026-12-19 — TP5/T12 réalisée (code) : `enregistre_essai.py` (annexe C, exécutable `enregistre_essai`) et `trace_essai.py` (annexe D, script poste matplotlib). TP5 : tout le code livrable est écrit (T8→T12) ; reste les relevés et questions Q1–Q24 sur le robot réel.
 - 2026-12-19 — T7/Q22–Q24 : réponses finales. Q22 : l'odométrie est proprioceptive → aveugle à ses propres erreurs (glissement, sol), elle peut annoncer un carré fermé alors que le robot a dérivé ; recalage = capteur extéroceptif (LiDAR + SLAM). Q23 (★) : erreur de cap sur un carré ∝ Δe/e → +5 mm d'entraxe ⇒ ~15°, cas réel ~1,4 mm ⇒ ~4° (cohérent avec θodom/θréel). Q24 : synthèse topics/params/TF des 3 nœuds + 2 limites de l'odométrie (dérive non bornée, proprioceptive). **Réapplication** après un reset git qui avait effacé Q20–Q21 (YAML/etalonnage-t7/mesures revenus à 0,117). Test carré Ex 11 : bilans odométrie relevés (0,117 et 0,1156) ; colonne « Réel » non mesurée au sol, à compléter. Questions Q1–Q24 traitées.
+- 2026-12-19 — TP ellipse : scripts fournis copiés dans `ellipse_scripts/` (LISEZMOI.txt → README.md). E1 réalisée : `variance_pas_rail` (Q3) et `propager_rail` (Q4) dans `etape1_rail.py` ; réponses Q3/Q5/Q6 dans `plans/TACHE-E1-rail.md`.
+- 2026-12-19 — E1 vérifiée par l'utilisateur (sortie conforme). E2 réalisée : `variance_rotation_pas` (Q8), `pas_trois_formules` (Q10), `pas_matrice` (Q13) dans `etape2_ligne.py` ; réponses papier dans `plans/TACHE-E2-ligne.md`.
+- 2026-12-19 — E2 vérifiée par l'utilisateur (sortie conforme, `ellipse_ligne.png` produite) ; matplotlib ajouté dans `knowledge/stack.md` (`python3-matplotlib`).
+- 2026-12-19 — E3 réalisée : `jacobiennes` (Q20, Q21, Q22 version exacte), `propager` (Q23), `covariance_ros` (Q24) dans `covariance.py` ; réponses papier dans `plans/TACHE-E3-cas-general.md`. À vérifier : `test_covariance.py` et `predictions.py`.
+- 2026-12-19 — E3 vérifiée par l'utilisateur : `test_covariance.py` tous OK (Fu exacte), `predictions.py` conforme au plan.
+- 2026-12-19 — E4 réalisée (code) : propagation (Q27) et `pose.covariance` (Q28) dans `odom_cov.py` ; lancement Pi (pilote + odom_cov) / PC (teleop + RViz2) noté dans `knowledge/stack.md` ; prédictions E1–E4 et réponses dans `plans/TACHE-E4-odom-cov.md`. Expériences E1–E4 à faire sur le robot.
+- 2026-12-19 — E4 sur robot : E1 relevée (σx 0,72 cm, σy 7,44 cm, σθ 7,08° pour ~1,04 m) conforme au modèle ; E2 : covariance inchangée après l'arrêt ; E3 : rotation sur place → axes inchangés, σθ 5,72→5,99° ; E4 (L) : ellipse 5,9 × 19,0 cm allongée selon x, conforme qualitativement (trajet plus long que prévu). Q33 : σy 15,85 cm pour ~1,09 m (×2 confirmé). Reste : capture RViz2 (livrable), Partie 5 facultative. Piège noté : un pilote orphelin après coupure SSH doublait `/odom`.
+- 2026-12-19 — Synthèse Q36–Q37 rédigée dans `plans/TACHE-E4-odom-cov.md`.
+- 2026-12-19 — Capture RViz2 après E4 (trajet en L) réalisée par l'utilisateur : ellipses allongées selon y sur le 1er segment, selon x après le virage.
+- 2026-12-19 — E5 : plan `plans/TACHE-E5-ruban.md` validé ; 5 essais au ruban à réaliser par l'utilisateur.
+- 2026-12-19 — Fusion de `main` (T7 : `wheel_separation` 0,1156) dans `feat/tp-ellipse-odometrie` ; conflit de journal résolu (les deux blocs gardés). TP ellipse : `odom_cov` à lancer avec `entraxe:=0.1156` désormais (notes dans TACHE-E4 et TACHE-E5).
