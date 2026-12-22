@@ -49,6 +49,7 @@ Expériences (Ex8–9) et questions Q1–Q24 : relevés sur le robot réel (côt
 | **S4** | EKF `robot_localization` : fusion odométrie + Hokuyo, `/odometry/filtered` | — | D4 | 🟡 (réalisé par un autre membre du groupe) |
 | **S5** | Un launch par démonstration (D1 à D3) | `launch/demo_ligne`, `d1_pilotage`, `d2_odometrie`, `d3_covariance` | D1, D2, D3, Q | 🟡 (réalisé ; à vérifier sur le robot) |
 | **S7** | Speech de soutenance | `knowledge/soutenance-speech.md` | Q | 🟡 (texte écrit ; mesures et D4 à compléter) |
+| **S8** | Launch de D4 (fusion odométrie + Hokuyo) | `launch/d4_fusion.launch.py`, `launch/bringup.launch.py`, `config/gopigo3.yaml` | D4, Q | 🟡 (code écrit ; prérequis et robot à vérifier) |
 
 ## Notes de dépendances
 
@@ -107,3 +108,8 @@ Expériences (Ex8–9) et questions Q1–Q24 : relevés sur le robot réel (côt
 - 2026-12-22 — S2 réalisée : `rviz/soutenance.rviz` (Fixed Frame `odom`, `/odom` en violet, `/odometry/filtered` en vert, ellipses à 95 %), descriptions des packages, README (modèle seul / robot réel). Contrôlée sur PC avec une odométrie simulée : chargement sans erreur, abonnements et arbre TF corrects ; aspect à l'écran à vérifier par l'utilisateur.
 - 2026-12-22 — S5 réalisée : `demo_ligne.launch.py` (bringup, attente de 3 s, ligne droite) et `d1`, `d2`, `d3` ; `launch` et `launch_ros` déclarés ; README et speech complétés, sans rien enlever (demande de l'utilisateur). Contrôlée sur PC avec un faux `gopigo3` ; reste la vérification sur le robot.
 - 2026-12-22 — S7 : fiche d'entraînement aux questions individuelles, `knowledge/soutenance-questions.md` (22 questions, commandes du jury) ; réponses sur la fusion et résultats de mesure à compléter.
+- 2026-12-22 — Correction après fusion git : `python3-numpy` était déclaré deux fois dans `gopigo3_driver/package.xml`, ce qui rendait le manifeste invalide (`colcon` ne voyait plus un package ROS). Doublon supprimé ; `colcon list` affiche de nouveau `ros.ament_python`. Reste à recompiler sur le PC et le Pi.
+- 2026-12-22 — Roue folle : `caster_offset_x` −0,065 → **0,090** (2 URDF, `mesures.md`). Mesurée sur `gopigo3_chassis.stl` (pièces basses à X∈[79 ; 100] mm), elle est du côté batterie, donc devant l'axe : l'utilisateur indique que la batterie est devant quand le robot avance. À confirmer sur le robot avec `d1`. Remplace la « vérif croisée » de T13, qui supposait une roue folle arrière.
+- 2026-12-22 — `mesures.md` : `chassis_offset_x` 0,0 → **0,030**, pour correspondre à la valeur déjà présente dans les 2 URDF (oubli de propagation de T13).
+- 2026-12-22 — S8 : plan `plans/TACHE-S8-launch-d4.md` écrit, à valider. Essayé sur PC hors projet (vrai EKF, faux robot, faux laser) : l'ellipse latérale passe de 14 à 5,5 cm à l'activation du laser. Prérequis : signe de l'angle, `var_x`/`var_theta`, `x_laser`.
+- 2026-12-22 — S8 réalisée (code) : `d4_fusion.launch.py`, argument `publish_tf` dans `bringup`, sections `mesure_mur` et `urg_node` dans `gopigo3.yaml`, `robot_localization` et `urg_node` déclarés, `try_shutdown` dans `mesure_mur`. Contrôlée sur PC avec un faux robot et un faux laser : ellipse latérale 13 → 6 cm (variances encore à 0), arrêt sans erreur, `d1` inchangé ; vrai pilote `urg_node` non testé. Relue par `ros2-verificateur` : aucun point bloquant. Reste les prérequis du plan et le robot.

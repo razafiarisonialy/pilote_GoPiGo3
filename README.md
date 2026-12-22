@@ -16,6 +16,7 @@ On peut le commander, suivre sa pose dans RViz2 et faire parcourir des trajectoi
 | `gopigo3_driver` | `/cmd_vel` | commandes moteurs (SPI) |
 | `gopigo3_odometry` | encodeurs (SPI) | `/odom`, `/joint_states`, TF `odom → base_footprint` |
 | `trajectoire` | `/odom` | `/cmd_vel` |
+| `urg_node` (pilote du Hokuyo) | laser (USB) | `/scan` |
 | `mesure_mur` | `/scan` (Hokuyo) | `/position_mur` (x, cap θ sur un mur) |
 | `ekf_filter_node` (robot_localization) | `/odom`, `/position_mur` | `/odometry/filtered`, TF `odom → base_footprint` |
 | `robot_state_publisher` | `/joint_states`, URDF | `/tf`, `/tf_static` |
@@ -32,7 +33,7 @@ Déploiement : le workspace et tous les nœuds tournent **sur le Raspberry Pi** 
 > Un nœud lancé (`bringup`, `driver`…) **reste actif** dans son terminal ; utilise un **autre**
 > terminal pour commander ou vérifier.
 
-**Prérequis (une fois, sur le Pi)** : `sudo apt install ros-jazzy-xacro`
+**Prérequis (une fois, sur le Pi)** : `sudo apt install ros-jazzy-xacro ros-jazzy-robot-localization ros-jazzy-urg-node`
 
 **1. Compiler (sur le Pi)**
 ```bash
@@ -91,6 +92,14 @@ source ~/ros2_ws/install/setup.bash && ros2 launch gopigo3_driver d2_odometrie.l
 D3, l'ellipse grandit (1 m) :
 ```bash
 source ~/ros2_ws/install/setup.bash && ros2 launch gopigo3_driver d3_covariance.launch.py
+```
+D4, l'ellipse rétrécit (1 m, robot face au mur à `distance_mur`, réglée dans `gopigo3.yaml`) :
+```bash
+source ~/ros2_ws/install/setup.bash && ros2 launch gopigo3_driver d4_fusion.launch.py
+```
+Une fois le robot arrêté, activer la mesure du Hokuyo dans un autre terminal :
+```bash
+source ~/ros2_ws/install/setup.bash && ros2 param set /mesure_mur actif true
 ```
 
 ## Dépannage

@@ -16,6 +16,7 @@
 | `gopigo3_driver` | `driver` | `driver_node.py` | `/cmd_vel` | — (commande les moteurs) |
 | `gopigo3_odometry` | `odometry` | `odometry_node.py` | encodeurs (SPI) | `/odom`, `/joint_states`, TF `odom→base_footprint` |
 | `trajectoire` | `trajectoire` | `trajectoire_node.py` | `/odom` | `/cmd_vel` |
+| `urg_node` | `urg_node_driver` (paquet `urg_node`) | — | Hokuyo (USB) | `/scan` — D4 |
 | `mesure_mur` | `mesure_mur` | `mesure_mur.py` | `/scan` (Hokuyo) | `/position_mur` (x, cap θ) — TP5 |
 | `ekf_filter_node` | (robot_localization) | `config/ekf_mur.yaml` | `/odom` (vitesses), `/position_mur` (x, θ) | `/odometry/filtered`, TF `odom → base_footprint` — TP5 |
 | `robot_state_publisher` | (standard) | — | `/joint_states`, URDF | `/tf`, `/tf_static` |
@@ -25,6 +26,9 @@ réutilisées par le driver, l'odométrie et la trajectoire.
 `covariance.py` non plus : fonctions pures (numpy) qui propagent la covariance, utilisées par l'odométrie.
 
 ### Fusion sur mur (TP5)
+
+`d4_fusion.launch.py` lance l'ensemble : `demo_ligne`, `urg_node` (Hokuyo → `/scan`), `mesure_mur` (inactif au départ,
+activé par `ros2 param set /mesure_mur actif true`) et l'EKF.
 
 En mode fusion, `gopigo3_odometry` tourne avec `publish_tf:=false` (il ne publie plus la TF) :
 c'est `ekf_filter_node` qui publie `odom → base_footprint` à partir des vitesses des roues

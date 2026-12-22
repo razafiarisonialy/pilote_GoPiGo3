@@ -16,10 +16,11 @@
   <depend>robot_state_publisher</depend>
   <depend>xacro</depend>
   <depend>gopigo3_description</depend>
-  <depend>python3-numpy</depend>
 
   <exec_depend>launch</exec_depend>
   <exec_depend>launch_ros</exec_depend>
+  <exec_depend>robot_localization</exec_depend>
+  <exec_depend>urg_node</exec_depend>
 
   <test_depend>ament_copyright</test_depend>
   <test_depend>ament_flake8</test_depend>

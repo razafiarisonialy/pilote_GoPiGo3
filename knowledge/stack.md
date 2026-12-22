@@ -30,7 +30,7 @@
 | Package | Type | Contient | Dépendances d'exécution |
 |---------|------|----------|-------------------------|
 | `gopigo3_description` | ament_cmake | `urdf/ launch/ rviz/` installés dans `share/` | xacro, robot_state_publisher, joint_state_publisher_gui, rviz2 |
-| `gopigo3_driver` | ament_python | nœuds, `launch/ config/` dans `share/gopigo3_driver/` | rclpy, geometry_msgs, nav_msgs, sensor_msgs, tf2_ros, robot_state_publisher, xacro, gopigo3_description, python3-numpy |
+| `gopigo3_driver` | ament_python | nœuds, `launch/ config/` dans `share/gopigo3_driver/` | rclpy, geometry_msgs, nav_msgs, sensor_msgs, tf2_ros, robot_state_publisher, xacro, gopigo3_description, python3-numpy, robot_localization, urg_node |
 
 Les deux packages dépendent aussi de `launch` et `launch_ros` (fichiers launch).
 
@@ -43,7 +43,7 @@ Les deux packages dépendent aussi de `launch` et `launch_ros` (fichiers launch)
 
 - Repère : **x avant, y gauche, z haut**, unités **SI** (m, rad, s).
 - Arbre visé : `odom → base_footprint → base_link → {roues, roue folle, laser}`.
-- `odom → base_footprint` publié par l'odométrie ; le reste par `robot_state_publisher`.
+- `odom → base_footprint` publié par l'odométrie (ou par l'EKF en mode fusion) ; le reste par `robot_state_publisher`.
 
 > Patterns de code ROS 2 (nœud, launch, `setup.py`, URDF/xacro, TF) : `ros2-reference.md`.
 
