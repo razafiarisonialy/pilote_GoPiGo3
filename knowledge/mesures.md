@@ -30,7 +30,7 @@ Reportées dans [`urdf/gopigo3.urdf.xacro`](../gopigo3_description/urdf/gopigo3.
 | Décalage châssis `chassis_offset_z` | à mesurer | **0,0 m** | centré |
 | Roue folle `caster_offset_x` | à mesurer | **−0,065 m** | URDF (position exacte = assemblage) |
 | Rayon bille `caster_radius` | ≈ 0,010 m | **0,010 m** | CAO (dôme, base ~20 mm) |
-| Laser `laser_offset_x` (avant) | à mesurer (Q4) | **0,07 m** *(provisoire)* | estim. CAO + calage rendu RViz (meshes) |
+| Laser `laser_offset_x` (avant) | à mesurer (Q4) | **0,12 m** *(provisoire)* | axe roues réel (mesh X=−47 mm) + Hokuyo avant ; **= `x_laser` du nœud** |
 | Laser `laser_offset_y` (latéral) | à mesurer (Q4) | **−0,03 m** *(provisoire, à droite)* | estim. CAO + calage rendu RViz (meshes) |
 | Laser `laser_offset_z` (hauteur) | à mesurer (Q4) | **0,077 m** *(posé sur la plaque, mesh Z max 109,8 mm)* | calage rendu RViz (meshes) |
 

@@ -137,3 +137,12 @@ Corrections proposées :
 
 Valeurs x/y/z laser toujours **provisoires** (habillage + estimation CAO), à confirmer
 au ruban (Q4). Rotation et centrage Y sont, eux, des corrections géométriques fermes.
+
+## Correction d'axe des roues (2026-12-22, suite rendu RViz)
+Analyse du mesh châssis STL : roues détectées (demi-largeur sym. 65,6 mm, X∈[−79;−15])
+→ **axe à X≈−47 mm**, plan de symétrie **Y≈+25,7 mm** (vérif croisée `caster_offset_x`).
+`base_link` était 47 mm en avant du vrai axe ⇒ odométrie/TF/mesure mur faussées.
+- `base_mesh_xyz` → **`0.047 -0.026 -0.03325`** (base_link sur l'axe réel).
+- `laser_offset_x` 0,07 → **0,12** (distance axe→Hokuyo), + `mesure_mur.py` `x_laser` 0,12.
+- `chassis_offset_x` 0,0 → **0,030** (recentre la boîte-châssis sur l'enveloppe réelle).
+Trace autoritative : journal `knowledge/taches.md` (2026-12-22). `x_laser` à confirmer au ruban (Q4).
