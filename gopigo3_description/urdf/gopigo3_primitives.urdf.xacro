@@ -15,8 +15,8 @@
   <xacro:property name="caster_offset_x" value="-0.065"/>
   <xacro:property name="caster_radius" value="0.010"/>
   <!-- Position du Hokuyo : estimation CAO Onshape (séance 5), provisoire, à affiner au ruban (Q4) -->
-  <xacro:property name="laser_offset_x" value="0.12"/>
-  <xacro:property name="laser_offset_y" value="-0.03"/>
+  <xacro:property name="laser_offset_x" value="0.045"/>
+  <xacro:property name="laser_offset_y" value="-0.02"/>
   <xacro:property name="laser_offset_z" value="0.077"/>
   <xacro:property name="laser_size_x" value="0.05"/>
   <xacro:property name="laser_size_y" value="0.05"/>

@@ -146,3 +146,25 @@ Analyse du mesh châssis STL : roues détectées (demi-largeur sym. 65,6 mm, X�
 - `laser_offset_x` 0,07 → **0,12** (distance axe→Hokuyo), + `mesure_mur.py` `x_laser` 0,12.
 - `chassis_offset_x` 0,0 → **0,030** (recentre la boîte-châssis sur l'enveloppe réelle).
 Trace autoritative : journal `knowledge/taches.md` (2026-12-22). `x_laser` à confirmer au ruban (Q4).
+
+## Roues : doublon mesh / cylindres (2026-12-22, suite rendu RViz)
+Constat (mesure STL `gopigo3_chassis.stl`) : **les roues motrices sont présentes dans
+le mesh** — pneus centrés à base_link Y ≈ **±53 mm** (voie 106 mm), Z∈[7;66] mm (touchent
+presque le sol). L'export « Hub+Tire masqués » a donc **inclus les roues cachées**
+(« Include hidden instances » resté coché). Résultat : double roue avec les cylindres
+de l'URDF (à ±58,5 mm = `wheel_separation/2`), qui dépassent de ~5,5 mm.
+
+Décision utilisateur (validée) : **roues qui tournent** → garder les cylindres comme
+roues (valeurs autoritatives `wheel_separation`=0,117 / `wheel_radius`=0,03325, issues de
+`gopigo3.py`, pas de la CAO — on n'y touche pas) et **ré-exporter le mesh du châssis
+SANS les roues**. L'URDF n'est pas modifié (habillage uniquement).
+
+À refaire côté Onshape (même assemblage, **même origine** sinon les `base_mesh_xyz`
+sont à recaler) :
+- masquer **Hub + Tire des deux côtés** (roues motrices) ; garder la roue folle ;
+- export **STL Binary, Meter**, Coarse/Medium ;
+- **décocher « Include hidden instances »** (point clé : c'est ce qui avait réintégré
+  les roues) ;
+- même nom `gopigo3_chassis.stl`. Je re-décime (~18 k tris) et je revérifie la boîte
+  englobante : `base_mesh_xyz` (axe X=−47, symétrie Y, Z) doit rester valable ; seule
+  la largeur de la boîte de collision (`chassis_size_y`) sera éventuellement resserrée.
