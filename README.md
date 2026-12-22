@@ -29,8 +29,6 @@ Déploiement : le workspace et tous les nœuds tournent **sur le Raspberry Pi** 
 
 ## Lancement
 
-Même ordre et mêmes commandes que le [speech de soutenance](knowledge/soutenance-speech.md).
-
 ### Préparation
 
 **Prérequis (une fois, sur le Pi)** :
@@ -151,7 +149,7 @@ source ~/ros2_ws/install/setup.bash && ros2 launch gopigo3_description display.l
 
 ## Liens
 
-- Valeurs centralisées du projet (cotes, paramètres, mesures Q2) : [`knowledge/mesures.md`](knowledge/mesures.md)
+- Réglages du robot (rayon, entraxe, bruit, mur, Hokuyo) : [`gopigo3.yaml`](gopigo3_driver/config/gopigo3.yaml)
 - Matériel et bibliothèque GoPiGo3 : https://github.com/DexterInd/GoPiGo3
 - ROS 2 Jazzy : https://docs.ros.org/en/jazzy
 
