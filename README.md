@@ -6,7 +6,7 @@ On peut le commander, suivre sa pose dans RViz2 et faire parcourir des trajectoi
 
 ## Packages
 
-- **`gopigo3_description`** (ament_cmake) — modèle URDF/xacro, launch de visualisation, config RViz2.
+- **`gopigo3_description`** (ament_cmake) — modèle URDF/xacro, launch de visualisation, config RViz2, maillages CAO (habillage RViz).
 - **`gopigo3_driver`** (ament_python) — nœuds driver / odométrie / trajectoire, paramètres (YAML), launch.
 
 ## Architecture
