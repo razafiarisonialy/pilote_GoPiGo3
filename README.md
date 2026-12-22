@@ -56,7 +56,7 @@ entre l'axe des roues et le mur, puis la reporter dans `distance_mur`
 
 | Temps | Démonstration | Launch (terminal 1) | Trajet |
 |---|---|---|---|
-| 0:45 – 4:00 | D1 — Pilotage | `d1_pilotage` | 0,5 m, puis un tour sur place |
+| 0:45 – 4:00 | D1 — Pilotage | `d1_pilotage` | 0,5 m, un tour à gauche, un tour à droite |
 | 4:00 – 7:30 | D2 — RViz et odométrie | `d2_odometrie` | 1 m |
 | 7:30 – 11:00 | D3 — L'ellipse grandit | `d3_covariance` | 1 m |
 | 11:00 – 14:15 | D4 — L'ellipse rétrécit | `d4_fusion` | 1 m, face au mur |
@@ -71,13 +71,10 @@ Dans le terminal 2, une seule fois :
 source ~/ros2_ws/install/setup.bash
 ```
 
-**D1 — Pilotage.** Le robot avance de 0,5 m à 0,1 m/s, puis s'arrête.
+**D1 — Pilotage.** Le robot avance de 0,5 m à 0,1 m/s, fait un tour sur place à gauche, puis un tour à droite, et
+s'arrête (environ 40 s en tout).
 ```bash
 source ~/ros2_ws/install/setup.bash && ros2 launch gopigo3_driver d1_pilotage.launch.py
-```
-Terminal 2 — une fois le robot arrêté, faire un tour sur place vers la gauche (environ 13 s) :
-```bash
-ros2 run gopigo3_driver trajectoire --ros-args -p forme:=rotation -p tours:=1.0
 ```
 Terminal 2 — montrer que le driver est abonné à `/cmd_vel` :
 ```bash
@@ -124,6 +121,10 @@ source ~/ros2_ws/install/setup.bash && ros2 launch gopigo3_driver bringup.launch
 Avancer d'une distance choisie — terminal 2 (`forme` : `ligne`, `rotation`, `carre`) :
 ```bash
 ros2 run gopigo3_driver trajectoire --ros-args -p forme:=ligne -p longueur:=1.0
+```
+Tourner sur place — terminal 2 (`sens` : `1` à gauche, `-1` à droite ; `tours` : nombre de tours) :
+```bash
+ros2 run gopigo3_driver trajectoire --ros-args -p forme:=rotation -p tours:=1.0 -p sens:=-1
 ```
 Commander directement en vitesse — terminal 2 (Ctrl-C pour arrêter) :
 ```bash

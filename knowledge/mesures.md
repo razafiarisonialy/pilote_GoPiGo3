@@ -28,7 +28,7 @@ Reportées dans [`urdf/gopigo3.urdf.xacro`](../gopigo3_description/urdf/gopigo3.
 | Châssis hauteur `chassis_height` | ≈ 0,05 m | **0,05 m** | estimation (plaque seule = 4 mm) |
 | Décalage châssis `chassis_offset_x` | à mesurer | **0,030 m** (vers l'avant) | mesh CAO `gopigo3_chassis.stl` (centre de la boîte englobante par rapport à l'axe des roues) |
 | Décalage châssis `chassis_offset_z` | à mesurer | **0,0 m** | centré |
-| Roue folle `caster_offset_x` | à mesurer | **0,090 m** (devant l'axe, côté batterie) | mesh CAO `gopigo3_chassis.stl` ; avant du robot = côté batterie (à confirmer avec `d1`) |
+| Roue folle `caster_offset_x` | à mesurer | **0,090 m** (devant l'axe, côté batterie) | mesh CAO `gopigo3_chassis.stl` ; avant du robot = côté batterie (confirmé sur le robot avec `d1`) |
 | Rayon bille `caster_radius` | ≈ 0,010 m | **0,010 m** | CAO (dôme, base ~20 mm) |
 | Laser `laser_offset_x` (avant) | à mesurer (Q4) | **0,045 m** *(provisoire)* | Hokuyo posé sur l'avant de la plaque haute (bord à +76 mm/axe) ; **= `x_laser` du nœud** |
 | Laser `laser_offset_y` (latéral) | à mesurer (Q4) | **−0,02 m** *(provisoire, à droite)* | sur la plaque haute (Y∈[−50;+50] mm) |

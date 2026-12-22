@@ -39,7 +39,8 @@ dans RViz.
 > Notre projet contient deux packages. `gopigo3_description` décrit le robot. `gopigo3_driver` le fait bouger.
 > Tout se lance avec un seul fichier launch.
 >
-> Je lui demande d'avancer de 50 centimètres, à 10 centimètres par seconde.
+> Je lui demande d'avancer de 50 centimètres, à 10 centimètres par seconde, puis de faire un tour à gauche et un
+> tour à droite.
 
 **Faire :**
 ```bash
@@ -51,16 +52,20 @@ Ou en une seule commande, si `bringup` n'est **pas** déjà lancé :
 source ~/ros2_ws/install/setup.bash && ros2 launch gopigo3_driver d1_pilotage.launch.py
 ```
 
-> Il avance, puis il s'arrête tout seul. Maintenant, je lui demande un tour complet sur place, vers la gauche.
+> Il avance, il tourne à gauche, puis à droite, et il s'arrête tout seul.
 
-**Faire** (terminal 2, une fois le robot arrêté ; environ 13 s) **:**
+**Avec `d1`**, les deux tours s'enchaînent seuls (environ 40 s en tout). **Avec `bringup`**, les lancer à la main :
 ```bash
-ros2 run gopigo3_driver trajectoire --ros-args -p forme:=rotation -p tours:=1.0
+ros2 run gopigo3_driver trajectoire --ros-args -p forme:=rotation -p tours:=1.0 -p sens:=1
+```
+```bash
+ros2 run gopigo3_driver trajectoire --ros-args -p forme:=rotation -p tours:=1.0 -p sens:=-1
 ```
 
 > Voici ce qui se passe. Le nœud `trajectoire` publie un message `Twist` sur `/cmd_vel`. Nous utilisons deux
 > champs : `linear.x`, la vitesse vers l'avant, et `angular.z`, la vitesse de rotation. Pour la ligne droite, seul
-> `linear.x` était utilisé. Pour le tour, seul `angular.z` : les deux roues tournent en sens opposé.
+> `linear.x` était utilisé. Pour les tours, seul `angular.z` : positif, le robot tourne à gauche ; négatif, il tourne
+> à droite. Les deux roues tournent alors en sens opposé.
 >
 > Le driver reçoit ce message. Il calcule la vitesse de chaque roue avec le rayon et l'entraxe, puis il
 > l'envoie aux moteurs.
