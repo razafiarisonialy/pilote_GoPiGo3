@@ -1,4 +1,6 @@
 <?xml version="1.0"?>
+<!-- Version MESHES CAO Onshape (habillage RViz, par défaut).
+     Variante primitives (box/cylindres/sphère) conservée : gopigo3_primitives.urdf.xacro -->
 <robot name="gopigo3" xmlns:xacro="http://www.ros.org/wiki/xacro">
 
   <!-- Dimensions (m) : rayon/entraxe = gopigo3.py (autoritatif) ; châssis et roue folle = mesure CAO Onshape (Q2) ; reste = ordres de grandeur, à affiner (T7) -->
@@ -8,24 +10,35 @@
   <xacro:property name="chassis_length" value="0.214"/>
   <xacro:property name="chassis_width" value="0.10"/>
   <xacro:property name="chassis_height" value="0.05"/>
-  <xacro:property name="chassis_offset_x" value="0.0"/>
+  <xacro:property name="chassis_offset_x" value="0.030"/>
   <xacro:property name="chassis_offset_z" value="0.0"/>
   <xacro:property name="caster_offset_x" value="-0.065"/>
   <xacro:property name="caster_radius" value="0.010"/>
-  <xacro:property name="laser_offset_x" value="0.0"/>
-  <xacro:property name="laser_offset_z" value="0.0"/>
-  <xacro:property name="laser_size_x" value="0.05"/>
-  <xacro:property name="laser_size_y" value="0.05"/>
-  <xacro:property name="laser_size_z" value="0.07"/>
+  <!-- Position du Hokuyo : estimation CAO Onshape (séance 5), provisoire, à affiner au ruban (Q4) -->
+  <xacro:property name="laser_offset_x" value="0.045"/>
+  <xacro:property name="laser_offset_y" value="-0.02"/>
+  <xacro:property name="laser_offset_z" value="0.077"/>
+
+  <!-- Habillage CAO (meshes Onshape, mètres) : base_link = assemblage sans roues motrices ; laser = Hokuyo.
+       Roues motrices et roue folle restent des primitives/mesh dédiés. Offsets à affiner au 1er rendu RViz. -->
+  <xacro:property name="base_mesh_xyz" value="0.047 -0.026 -0.03325"/>
+  <xacro:property name="base_mesh_rpy" value="0 0 0"/>
+  <xacro:property name="laser_mesh_xyz" value="0 0 0"/>
+  <xacro:property name="laser_mesh_rpy" value="0 0 ${pi/2}"/>
+
+  <material name="chassis_gris"><color rgba="0.72 0.72 0.75 1"/></material>
+  <material name="roue_noire"><color rgba="0.12 0.12 0.12 1"/></material>
+  <material name="hokuyo_bleu"><color rgba="0.15 0.25 0.55 1"/></material>
 
   <link name="base_footprint"/>
 
   <link name="base_link">
     <visual>
-      <origin xyz="${chassis_offset_x} 0 ${chassis_offset_z}" rpy="0 0 0"/>
+      <origin xyz="${base_mesh_xyz}" rpy="${base_mesh_rpy}"/>
       <geometry>
-        <box size="${chassis_length} ${chassis_width} ${chassis_height}"/>
+        <mesh filename="package://gopigo3_description/meshes/gopigo3_chassis.stl"/>
       </geometry>
+      <material name="chassis_gris"/>
     </visual>
     <collision>
       <origin xyz="${chassis_offset_x} 0 ${chassis_offset_z}" rpy="0 0 0"/>
@@ -49,6 +62,7 @@
         <geometry>
           <cylinder radius="${wheel_radius}" length="${wheel_width}"/>
         </geometry>
+        <material name="roue_noire"/>
       </visual>
     </link>
     <joint name="wheel_${cote}_joint" type="continuous">
@@ -62,14 +76,8 @@
   <xacro:roue cote="left" reflect="1"/>
   <xacro:roue cote="right" reflect="-1"/>
 
-  <link name="caster_link">
-    <visual>
-      <origin xyz="0 0 0" rpy="0 0 0"/>
-      <geometry>
-        <sphere radius="${caster_radius}"/>
-      </geometry>
-    </visual>
-  </link>
+  <!-- Roue folle incluse dans le mesh du châssis : link conservé pour la TF, sans visuel propre -->
+  <link name="caster_link"/>
 
   <joint name="caster_joint" type="fixed">
     <parent link="base_link"/>
@@ -79,17 +87,18 @@
 
   <link name="laser">
     <visual>
-      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <origin xyz="${laser_mesh_xyz}" rpy="${laser_mesh_rpy}"/>
       <geometry>
-        <box size="${laser_size_x} ${laser_size_y} ${laser_size_z}"/>
+        <mesh filename="package://gopigo3_description/meshes/hokuyo.stl"/>
       </geometry>
+      <material name="hokuyo_bleu"/>
     </visual>
   </link>
 
   <joint name="laser_joint" type="fixed">
     <parent link="base_link"/>
     <child link="laser"/>
-    <origin xyz="${laser_offset_x} 0 ${laser_offset_z}" rpy="0 0 0"/>
+    <origin xyz="${laser_offset_x} ${laser_offset_y} ${laser_offset_z}" rpy="0 0 0"/>
   </joint>
 
 </robot>

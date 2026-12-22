@@ -12,6 +12,7 @@
   <depend>nav_msgs</depend>
   <depend>sensor_msgs</depend>
   <depend>tf2_ros</depend>
+  <depend>python3-numpy</depend>
   <depend>robot_state_publisher</depend>
   <depend>xacro</depend>
   <depend>gopigo3_description</depend>

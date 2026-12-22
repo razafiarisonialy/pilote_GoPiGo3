@@ -16,17 +16,33 @@
 | `gopigo3_driver` | `driver` | `driver_node.py` | `/cmd_vel` | — (commande les moteurs) |
 | `gopigo3_odometry` | `odometry` | `odometry_node.py` | encodeurs (SPI) | `/odom`, `/joint_states`, TF `odom→base_footprint` |
 | `trajectoire` | `trajectoire` | `trajectoire_node.py` | `/odom` | `/cmd_vel` |
+| `mesure_mur` | `mesure_mur` | `mesure_mur.py` | `/scan` (Hokuyo) | `/position_mur` (x, cap θ) — TP5 |
+| `ekf_filter_node` | (robot_localization) | `config/ekf_mur.yaml` | `/odom` (vitesses), `/position_mur` (x, θ) | `/odometry/filtered`, TF `odom → base_footprint` — TP5 |
 | `robot_state_publisher` | (standard) | — | `/joint_states`, URDF | `/tf`, `/tf_static` |
 
 `cinematique.py` n'est **pas** un nœud : fonctions pures (sans ROS ni gopigo3),
 réutilisées par le driver, l'odométrie et la trajectoire.
 `covariance.py` non plus : fonctions pures (numpy) qui propagent la covariance, utilisées par l'odométrie.
 
+### Fusion sur mur (TP5)
+
+En mode fusion, `gopigo3_odometry` tourne avec `publish_tf:=false` (il ne publie plus la TF) :
+c'est `ekf_filter_node` qui publie `odom → base_footprint` à partir des vitesses des roues
+(`/odom`) et de la mesure du mur (`/position_mur`, x et θ ; y jamais fusionné). Config :
+`config/ekf_mur.yaml`.
+
+Outils d'essai (sur le **poste**, hors package ROS exécuté sur le robot) :
+
+| Outil | Exécutable / lancement | Rôle |
+|-------|-----------------------|------|
+| `enregistre_essai` | `ros2 run gopigo3_driver enregistre_essai <fichier.csv>` | journalise `/odom` + `/odometry/filtered` en CSV |
+| `trace_essai.py` | `python3 trace_essai.py <fichier.csv>` | trace x, y, cap et σ (matplotlib, dép. poste) |
+
 ## Arbre TF
 
 | Arc | Publié sur | Par |
 |-----|-----------|-----|
-| `odom → base_footprint` | /tf | `gopigo3_odometry` |
+| `odom → base_footprint` | /tf | `gopigo3_odometry` (mode autonome) **ou** `ekf_filter_node` (mode fusion TP5) |
 | `base_footprint → base_link` | /tf_static | robot_state_publisher (joint fixe) |
 | `base_link → wheel_{left,right}_link` | /tf | robot_state_publisher (via /joint_states) |
 | `base_link → caster_link` | /tf_static | robot_state_publisher (joint fixe) |

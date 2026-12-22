@@ -30,8 +30,9 @@ Reportées dans [`urdf/gopigo3.urdf.xacro`](../gopigo3_description/urdf/gopigo3.
 | Décalage châssis `chassis_offset_z` | à mesurer | **0,0 m** | centré |
 | Roue folle `caster_offset_x` | à mesurer | **−0,065 m** | URDF (position exacte = assemblage) |
 | Rayon bille `caster_radius` | ≈ 0,010 m | **0,010 m** | CAO (dôme, base ~20 mm) |
-| Laser `laser_offset_x` | à mesurer (plus tard) | **0,0 m** | séance 7 |
-| Laser `laser_offset_z` | à mesurer (plus tard) | **0,0 m** | séance 7 |
+| Laser `laser_offset_x` (avant) | à mesurer (Q4) | **0,045 m** *(provisoire)* | Hokuyo posé sur l'avant de la plaque haute (bord à +76 mm/axe) ; **= `x_laser` du nœud** |
+| Laser `laser_offset_y` (latéral) | à mesurer (Q4) | **−0,02 m** *(provisoire, à droite)* | sur la plaque haute (Y∈[−50;+50] mm) |
+| Laser `laser_offset_z` (hauteur) | à mesurer (Q4) | **0,077 m** *(posé sur la plaque, mesh Z max 109,8 mm)* | calage rendu RViz (meshes) |
 
 > Rappel : le rayon et l'entraxe **ne** viennent **pas** de la CAO (reconstruction approximative :
 > pneu Ø 59,7 mm) mais de `gopigo3.py`, car le firmware pilote les moteurs avec ces valeurs.
@@ -68,3 +69,19 @@ Valeurs **effectives** mesurées sur le robot réel (2026-12-19) et reportées d
 |---|---|---|---|
 | `wheel_radius` | 0,03325 m | **0,03325 m** (inchangé) | ligne 1 m ×3 : mesures trop dispersées (essai 1 ⇒ rayon déjà bon), +11 % non retenu |
 | `wheel_separation` | 0,117 m | **0,1156 m** | rotation 2 tours ×2 sens : θodom/θréel = 0,988 → e·0,988 |
+
+## Fusion sur mur (TP5)
+
+Valeurs du nœud `mesure_mur`, de la covariance `/odom` et de `config/ekf_mur.yaml`.
+Détails et justifications : plans `TACHE-09..11`, sujet `note/TP_CFDL5_localisation_mur_GoPiGo3`.
+
+| Grandeur | Valeur | Où | Origine / réserve |
+|---|---|---|---|
+| Covariance twist `/odom` : var(vx), var(vy), var(vyaw) | 1e-3, 1e-4, 5e-2 | `odometry_node.py` (idx 0, 7, 35) | imposée par le sujet (Ex6) |
+| `var_x`, `var_theta` (mesure mur) | **0,0** *(à régler Ex5)* | `mesure_mur.py` | σ² mesuré robot immobile, 30 s |
+| `Q_X`, `Q_Y`, `Q_YAW` (bruit process EKF) | 5e-4, 5e-4, **0,146** | `config/ekf_mur.yaml` | CFDL4 (10⁻⁴ m²/m/roue, b=0,117, v=0,1 ; dynamic → Q=croissance/v). Q_Y = choix |
+| `S0_YAW` (σ² cap initial) | **0,01** rad² (≈(5,7°)²) | `config/ekf_mur.yaml` | erreur de cap initiale de quelques degrés (Q14) |
+| Repère EKF `base_link_frame` | `base_footprint` | `config/ekf_mur.yaml` | = `child_frame_id` de `/odom` du projet |
+
+> Le mur donne **x** et **θ**, jamais **y** (surface uniforme) : `pose0_config` fusionne x et yaw,
+> pas y. `odom0_config` fusionne les **vitesses** des roues (vx, vy, vyaw).

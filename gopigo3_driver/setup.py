@@ -31,6 +31,8 @@ setup(
             'driver = gopigo3_driver.driver_node:main',
             'odometry = gopigo3_driver.odometry_node:main',
             'trajectoire = gopigo3_driver.trajectoire_node:main',
+            'mesure_mur = gopigo3_driver.mesure_mur:main',
+            'enregistre_essai = gopigo3_driver.enregistre_essai:main',
         ],
     },
 )

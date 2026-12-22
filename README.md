@@ -6,7 +6,7 @@ On peut le commander, suivre sa pose dans RViz2 et faire parcourir des trajectoi
 
 ## Packages
 
-- **`gopigo3_description`** (ament_cmake) — modèle URDF/xacro, launch de visualisation, config RViz2.
+- **`gopigo3_description`** (ament_cmake) — modèle URDF/xacro, launch de visualisation, config RViz2, maillages CAO (habillage RViz).
 - **`gopigo3_driver`** (ament_python) — nœuds driver / odométrie / trajectoire, paramètres (YAML), launch.
 
 ## Architecture
@@ -16,7 +16,12 @@ On peut le commander, suivre sa pose dans RViz2 et faire parcourir des trajectoi
 | `gopigo3_driver` | `/cmd_vel` | commandes moteurs (SPI) |
 | `gopigo3_odometry` | encodeurs (SPI) | `/odom`, `/joint_states`, TF `odom → base_footprint` |
 | `trajectoire` | `/odom` | `/cmd_vel` |
+| `mesure_mur` | `/scan` (Hokuyo) | `/position_mur` (x, cap θ sur un mur) |
+| `ekf_filter_node` (robot_localization) | `/odom`, `/position_mur` | `/odometry/filtered`, TF `odom → base_footprint` |
 | `robot_state_publisher` | `/joint_states`, URDF | `/tf`, `/tf_static` |
+
+Outils d'essai **sur le poste** (TP5) : `enregistre_essai` (journalise `/odom` et
+`/odometry/filtered` en CSV) et `trace_essai.py` (trace les courbes, nécessite `matplotlib`).
 
 Déploiement : le workspace et tous les nœuds tournent **sur le Raspberry Pi** ; la
 **visualisation** se fait sur un **PC** qui partage le même `ROS_DOMAIN_ID`.
