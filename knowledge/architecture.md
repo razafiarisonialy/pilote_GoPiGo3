@@ -22,6 +22,7 @@
 
 `cinematique.py` n'est **pas** un nœud : fonctions pures (sans ROS ni gopigo3),
 réutilisées par le driver, l'odométrie et la trajectoire.
+`covariance.py` non plus : fonctions pures (numpy) qui propagent la covariance, utilisées par l'odométrie.
 
 ### Fusion sur mur (TP5)
 
@@ -56,4 +57,6 @@ Outils d'essai (sur le **poste**, hors package ROS exécuté sur le robot) :
 
 - `Δs = (Δsd + Δsg)/2` ; `Δθ = (Δsd − Δsg)/e`.
 - `x += Δs·cos(θ + Δθ/2)` ; `y += Δs·sin(θ + Δθ/2)` ; `θ += Δθ`.
+- Covariance de la pose : `Σ' = Fp Σ Fpᵀ + Fu Σu Fuᵀ`, `Σu = diag(bruit·|Δsd|, bruit·|Δsg|)`,
+  publiée dans `/odom` (`pose.covariance`) ; celle de `(v, ω)` dans `twist.covariance`.
 - Quaternion d'une rotation θ autour de z : `(0, 0, sin(θ/2), cos(θ/2))`.

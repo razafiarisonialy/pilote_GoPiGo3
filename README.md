@@ -62,12 +62,35 @@ ros2 topic info /cmd_vel -v      # Subscription count: 1
 ```
 
 **5. Visualiser — sur le PC**
+
+Compiler aussi le workspace sur le PC (étape 1). S'il ne s'appelle pas `ros2_ws`, adapter les chemins.
+
+Robot réel (le bringup tourne sur le Pi) — pose, TF et ellipses d'incertitude :
 ```bash
-rviz2 -d ~/ros2_ws/src/gopigo3_description/rviz/gopigo3.rviz   # Fixed Frame : odom
+rviz2 -d ~/ros2_ws/src/pilote_GoPiGo3/gopigo3_description/rviz/soutenance.rviz
 ```
-Afficher le modèle seul (URDF + curseurs, sur le PC) :
+Visualisation du modèle seul (sans robot, avec curseurs) — ouvre `gopigo3.rviz` :
 ```bash
 ros2 launch gopigo3_description display.launch.py
+```
+
+**6. Démonstrations de soutenance — sur le Pi**
+
+Chaque launch démarre le robot (bringup compris) et le fait avancer en ligne droite **3 s après** : dégager le
+passage et ne pas lancer le bringup en même temps. Ctrl-C avant de passer au suivant.
+Entre deux : replacer le robot sur sa marque, puis bouton **Reset** dans RViz.
+
+D1, pilotage (0,5 m) :
+```bash
+source ~/ros2_ws/install/setup.bash && ros2 launch gopigo3_driver d1_pilotage.launch.py
+```
+D2, RViz et odométrie (1 m) :
+```bash
+source ~/ros2_ws/install/setup.bash && ros2 launch gopigo3_driver d2_odometrie.launch.py
+```
+D3, l'ellipse grandit (1 m) :
+```bash
+source ~/ros2_ws/install/setup.bash && ros2 launch gopigo3_driver d3_covariance.launch.py
 ```
 
 ## Dépannage

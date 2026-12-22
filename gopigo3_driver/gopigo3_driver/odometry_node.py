@@ -2,6 +2,7 @@
 
 import math
 
+import numpy as np
 import rclpy
 from rclpy.node import Node
 from nav_msgs.msg import Odometry
@@ -12,6 +13,7 @@ from tf2_ros import TransformBroadcaster
 import gopigo3
 
 from gopigo3_driver.cinematique import integrer_odometrie, lacet_vers_quaternion
+from gopigo3_driver.covariance import covariance_ros, covariance_vitesse, propager
 
 
 class Odometrie(Node):
@@ -19,12 +21,14 @@ class Odometrie(Node):
         super().__init__('gopigo3_odometry')
         self.declare_parameter('wheel_radius', 0.03325)
         self.declare_parameter('wheel_separation', 0.117)
+        self.declare_parameter('bruit', 1e-4)
         self.declare_parameter('rate', 20.0)
         self.declare_parameter('odom_frame', 'odom')
         self.declare_parameter('base_frame', 'base_footprint')
         self.declare_parameter('publish_tf', True)
         self.r = self.get_parameter('wheel_radius').value
         self.e = self.get_parameter('wheel_separation').value
+        self.bruit = self.get_parameter('bruit').value
         rate = self.get_parameter('rate').value
         self.odom_frame = self.get_parameter('odom_frame').value
         self.base_frame = self.get_parameter('base_frame').value
@@ -39,6 +43,7 @@ class Odometrie(Node):
         self.x = 0.0
         self.y = 0.0
         self.theta = 0.0
+        self.Sigma = np.zeros((3, 3))
         self.last_time = self.get_clock().now()
 
         self.pub_odom = self.create_publisher(Odometry, 'odom', 10)
@@ -57,6 +62,7 @@ class Odometrie(Node):
         dt = (now - self.last_time).nanoseconds * 1e-9
         self.last_time = now
 
+        self.Sigma = propager(self.Sigma, self.theta, ds_d, ds_g, self.e, self.bruit)
         self.x, self.y, self.theta, ds, dtheta = integrer_odometrie(
             self.x, self.y, self.theta, ds_d, ds_g, self.e)
 
@@ -73,12 +79,11 @@ class Odometrie(Node):
         odom.pose.pose.orientation.y = qy
         odom.pose.pose.orientation.z = qz
         odom.pose.pose.orientation.w = qw
+        odom.pose.covariance = covariance_ros(self.Sigma)
         if dt > 0:
             odom.twist.twist.linear.x = ds / dt
             odom.twist.twist.angular.z = dtheta / dt
-        odom.twist.covariance[0] = 1e-3    # var(vx)   (m/s)^2
-        odom.twist.covariance[7] = 1e-4    # var(vy)   (m/s)^2
-        odom.twist.covariance[35] = 5e-2   # var(vyaw) (rad/s)^2
+            odom.twist.covariance = covariance_vitesse(ds_d, ds_g, self.e, dt, self.bruit)
         self.pub_odom.publish(odom)
 
         if self.publish_tf:
@@ -110,4 +115,4 @@ def main(args=None):
         pass
     finally:
         node.destroy_node()
-        rclpy.shutdown()
+        rclpy.try_shutdown()

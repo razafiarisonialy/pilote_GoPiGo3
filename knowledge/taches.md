@@ -39,6 +39,17 @@ Expériences (Ex8–9) et questions Q1–Q24 : relevés sur le robot réel (côt
 | **E4** | Partie 4 : nœud odom_cov + RViz2 (et Partie 0) | `ellipse_scripts/odom_cov.py` | Q1–Q2, Q27–Q33, Q36–Q37 | ✅ |
 | **E5** | Partie 5 (★) : confronter l'ellipse au ruban | `ellipse_scripts/essais_ruban.csv` | Q34–Q35 | 🔒 (essais robot en cours) |
 
+## Soutenance (fiche étudiants CFDL)
+
+| Tâche | Objet | Fichiers cibles | Points visés | État |
+|-------|-------|-----------------|--------------|------|
+| **S1** | Covariance dans `/odom` et arrêt propre | `covariance.py`, `odometry_node.py`, `driver_node.py`, `config/gopigo3.yaml` | D1, D3, Q | 🟡 (code écrit ; à vérifier sur le robot) |
+| **S2** | Configuration RViz de soutenance, description des packages | `rviz/soutenance.rviz`, `package.xml`, `setup.py`, `README.md` | D2, D3, Q | 🟡 (réalisé ; à vérifier sur le robot) |
+| **S3** | Hokuyo : position dans l'URDF et mesure avec covariance | — | D4 | 🟡 (réalisé par un autre membre du groupe) |
+| **S4** | EKF `robot_localization` : fusion odométrie + Hokuyo, `/odometry/filtered` | — | D4 | 🟡 (réalisé par un autre membre du groupe) |
+| **S5** | Un launch par démonstration (D1 à D3) | `launch/demo_ligne`, `d1_pilotage`, `d2_odometrie`, `d3_covariance` | D1, D2, D3, Q | 🟡 (réalisé ; à vérifier sur le robot) |
+| **S7** | Speech de soutenance | `knowledge/soutenance-speech.md` | Q | 🟡 (texte écrit ; mesures et D4 à compléter) |
+
 ## Notes de dépendances
 
 - T3, T4, T6 dépendent de **T2** (cinématique).
@@ -91,3 +102,8 @@ Expériences (Ex8–9) et questions Q1–Q24 : relevés sur le robot réel (côt
 - 2026-12-22 — T13 : roues du mesh = doublon. Mesure STL : les pneus sont dans `gopigo3_chassis.stl` (centres base_link Y≈±53 mm, Z∈[7;66], touchent le sol) → l'export « Hub+Tire masqués » avait gardé « Include hidden instances » coché. Double roue avec les cylindres URDF (±58,5 mm) qui dépassent. **Décision (validée) : roues qui tournent** → cylindres conservés (valeurs autoritatives gopigo3.py, inchangées), et **ré-export du châssis SANS les roues** (même assemblage/origine, Hub+Tire masqués, « Include hidden instances » DÉCOCHÉ, STL Binary/Meter). URDF non modifié. À réception : re-décimation + revérif boîte englobante (base_mesh_xyz devrait rester valable).
 - 2026-12-22 — T13 : roues retirées du mesh (le doc Onshape robot est en lecture seule → ré-export impossible via navigateur). Fait **directement sur le STL existant** : suppression des triangles des deux roues (r<42 mm autour de l'axe X=−47/Z=33,25, dans les bandes Y=78,5±14,5 et −27,7±14,5 mm). `gopigo3_chassis.stl` : 18 142 → 14 039 triangles. Boîte englobante après : X[−125,3;91,1] Y[−23,9;76,1] Z[13,5;109,8] — axe, plan de symétrie (≈25,7) et hauteur inchangés ⇒ `base_mesh_xyz` conservé ; `chassis_width`=0,10 = largeur du corps sans roues ⇒ boîte de collision inchangée. URDF non modifié ; les cylindres (±58,5, r=33,25) sont désormais les seules roues (elles tournent). Original restaurable via git.
 - 2026-12-22 — T13 : orientation Hokuyo corrigée (avant/arrière inversés au rendu). La seule asymétrie du mesh `hokuyo.stl` est le connecteur sur +Y (Y max 27,8 mm). À `laser_mesh_rpy`=−π/2 ce +Y pointait vers l'avant → c'était l'arrière (connecteur) qui regardait devant. Demi-tour : `laser_mesh_rpy` −π/2 → **+π/2** (connecteur vers l'arrière, fenêtre de scan vers l'avant). `laser_joint` reste `rpy="0 0 0"` (repère laser inchangé, /scan non affecté).
+- 2026-12-22 — S1 (soutenance) : code écrit. `/odom` publie `pose.covariance` et `twist.covariance` (module `covariance.py`, paramètre `bruit` = 1e-4) ; `rclpy.try_shutdown()` dans le driver et l'odométrie. Contrôlé sur PC avec un faux `gopigo3` ; reste la vérification sur le robot (`plans/TACHE-S1-covariance-odom.md`).
+- 2026-12-22 — S2 : plan ajusté (laser et Hokuyo confiés à un autre membre du groupe ; deux fichiers RViz conservés). S7 : speech écrit dans `knowledge/soutenance-speech.md`, partie D4 en trame.
+- 2026-12-22 — S2 réalisée : `rviz/soutenance.rviz` (Fixed Frame `odom`, `/odom` en violet, `/odometry/filtered` en vert, ellipses à 95 %), descriptions des packages, README (modèle seul / robot réel). Contrôlée sur PC avec une odométrie simulée : chargement sans erreur, abonnements et arbre TF corrects ; aspect à l'écran à vérifier par l'utilisateur.
+- 2026-12-22 — S5 réalisée : `demo_ligne.launch.py` (bringup, attente de 3 s, ligne droite) et `d1`, `d2`, `d3` ; `launch` et `launch_ros` déclarés ; README et speech complétés, sans rien enlever (demande de l'utilisateur). Contrôlée sur PC avec un faux `gopigo3` ; reste la vérification sur le robot.
+- 2026-12-22 — S7 : fiche d'entraînement aux questions individuelles, `knowledge/soutenance-questions.md` (22 questions, commandes du jury) ; réponses sur la fusion et résultats de mesure à compléter.

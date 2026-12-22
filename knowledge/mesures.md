@@ -48,6 +48,7 @@ Dans [`config/gopigo3.yaml`](../gopigo3_driver/config/gopigo3.yaml) (lus par les
 | `max_wheel_speed` | 600,0 deg/s | driver | saturation des consignes roue |
 | `cmd_timeout` | 0,5 s | driver | watchdog `/cmd_vel` (arrêt si plus de consigne) |
 | `watchdog_rate` | 20,0 Hz | driver | fréquence de vérification du watchdog |
+| `bruit` | 1e-4 m | odometry | variance de l'erreur d'une roue par mètre parcouru (valeur du TP ellipse, à confronter aux essais au ruban E5) |
 | `rate` | 20,0 Hz | odometry | fréquence de publication `/odom` + TF |
 | `odom_frame` / `base_frame` | `odom` / `base_footprint` | odometry | repères de la TF d'odométrie |
 | `publish_tf` | `true` | odometry | diffuse `odom → base_footprint` |
