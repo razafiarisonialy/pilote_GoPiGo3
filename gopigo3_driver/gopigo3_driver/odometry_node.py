@@ -76,6 +76,9 @@ class Odometrie(Node):
         if dt > 0:
             odom.twist.twist.linear.x = ds / dt
             odom.twist.twist.angular.z = dtheta / dt
+        odom.twist.covariance[0] = 1e-3    # var(vx)   (m/s)^2
+        odom.twist.covariance[7] = 1e-4    # var(vy)   (m/s)^2
+        odom.twist.covariance[35] = 5e-2   # var(vyaw) (rad/s)^2
         self.pub_odom.publish(odom)
 
         if self.publish_tf:

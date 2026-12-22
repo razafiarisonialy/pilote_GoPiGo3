@@ -13,6 +13,21 @@
 | **T6** | Nœud trajectoire scriptée | `gopigo3_driver/gopigo3_driver/trajectoire_node.py` + `setup.py` | Q19 | ✅ |
 | **T7** | Étalonnage (rayon, entraxe, carré) | `config/gopigo3.yaml` + compte rendu | Q20–Q24 | ✅ (Q20–Q24 répondues ; entraxe → 0,1156 ; mesures carré réel à compléter) |
 
+## TP CFDL5 — Localisation sur mur (Hokuyo + fusion EKF)
+
+Sujet : `note/TP_CFDL5_localisation_mur_GoPiGo3 aude_ialy.md`. Plans : `plans/TACHE-08..12`.
+
+| Tâche | Objet | Fichiers cibles | Questions | État |
+|-------|-------|-----------------|-----------|------|
+| **T8** | Repère `laser` dans l'URDF (x_laser, z) | `gopigo3_description/urdf/gopigo3.urdf.xacro` | Q4–Q5 | ✅ (code ; mesures robot à confirmer) |
+| **T9** | Nœud `mesure_mur` → `/position_mur` (x, θ) | `gopigo3_driver/gopigo3_driver/mesure_mur.py` + `setup.py` | Q6–Q9 | ✅ (code ; Ex4–5 à faire sur robot) |
+| **T10** | Odométrie prête fusion : `twist.covariance` + TF coupée | `gopigo3_driver/gopigo3_driver/odometry_node.py` | Q10–Q11 | ✅ (code) |
+| **T11** | `ekf_mur.yaml` (robot_localization) | `gopigo3_driver/config/ekf_mur.yaml` | Q12–Q14 | ✅ (code ; valeurs à confirmer) |
+| **T12** | Scripts d'essai (enregistreur + tracé) | `gopigo3_driver/gopigo3_driver/enregistre_essai.py`, `trace_essai.py` + `setup.py` | Ex8, annexes C–D | ✅ (code) |
+
+Dépendances TP5 : T9 dépend de T8 (x_laser) ; T11 dépend de T9 et T10 ; T12 dépend de T11.
+Expériences (Ex8–9) et questions Q1–Q24 : relevés sur le robot réel (côté utilisateur).
+
 ## Notes de dépendances
 
 - T3, T4, T6 dépendent de **T2** (cinématique).
@@ -35,4 +50,11 @@
 - 2026-12-19 — Ajout de `knowledge/mesures.md` : référence centrale des valeurs du projet (tableau Q2 « Votre mesure », paramètres YAML, constantes gopigo3.py). Référencé depuis `CLAUDE.md` et `README.md`.
 - 2026-12-19 — Validation **live sur le robot** (`pi@raspi-200`, Ubuntu 24.04/Jazzy) : Q1 `colcon build` OK + `ros2 pkg list` affiche les 2 packages ; T1/Q3–Q4 `check_urdf` parse l'arbre `base_footprint → base_link → {caster, laser, wheel_left/right}` ; Q11 (sur cale) v>0 → les 2 roues avancent, ω>0 → rotation anti-horaire, watchdog « cmd_vel expiré » ~0,5 s après arrêt de la publication.
 - 2026-12-19 — T7/Q20–Q21 : étalonnage live. Entraxe mesuré (rotation 2 tours ×2 sens, θodom/θréel = 0,988) → `wheel_separation` 0,117 → **0,1156** dans les 2 sections du YAML. Rayon **laissé à 0,03325** : les 3 mesures de la ligne 1 m étaient trop dispersées (1,00/1,15/1,18) pour un même mouvement (essai 1 ⇒ rayon déjà bon), correction +11 % non retenue. URDF (géométrie physique) et défauts des nœuds inchangés. Tableaux remplis dans `knowledge/etalonnage-t7.md` ; plan `plans/TACHE-07-etalonnage.md`. Reste Q22–Q24 (carré avant/après, synthèse).
+- 2026-12-19 — TP5 : plans T8→T12 écrits (`plans/TACHE-08..12`) et validés. Objet : localisation sur mur (Hokuyo), mesure x/θ par ajustement de droite, fusion EKF `robot_localization`.
+- 2026-12-19 — TP5/T8 réalisée (code) : repère `laser` déjà présent dans l'URDF → `laser_offset_x` 0,08 et `laser_offset_z` 0,07 (provisoires, à confirmer au mètre ruban, Q4). `mesures.md` mis à jour (source séance 5). Reste côté robot : mesure réelle + vérif RViz (Q5).
+- 2026-12-19 — TP5/T8 affinée depuis la CAO Onshape (copie éditable) : plaque supérieure mesurée (centre repère assemblage X−33,4/Y26,1/Z107,8 ; dessus ~110 mm/sol), centre du vice en repère plaque X≈−27/Y≈−37, Hokuyo à droite. Estimation reportée dans l'URDF : `laser_offset_x` 0,05, ajout `laser_offset_y` −0,027, `laser_offset_z` 0,10 (joint origin mis à jour). **Provisoire** : sens avant et hauteur non confirmés (mass-props moteurs bloqué), à vérifier au ruban (Q4). `mesures.md` mis à jour.
+- 2026-12-19 — TP5/T9 réalisée (code) : `mesure_mur.py` (annexe A complétée) — `np.polyfit(py,px,1)`, rejet par résidu (`residu_max`), `rho=a/√(1+b²)`, `theta=-atan(b)` (signe à confirmer Ex4/Q8), `x=D-rho-x_laser·cosθ`, message `PoseWithCovarianceStamped` sur `/position_mur` (cov[0]=var_x, cov[35]=var_theta, frame `odom`). Exécutable `mesure_mur` dans `setup.py` ; `python3-numpy` dans `package.xml` ; `architecture.md` mis à jour. `var_x/var_theta` restent 0 (réglés en Ex5).
+- 2026-12-19 — TP5/T10 réalisée (code) : `odometry_node.py` remplit `twist.covariance` (idx 0/7/35 = 1e-3 / 1e-4 / 5e-2, valeurs Ex6) ; la TF `odom→base_footprint` se coupe via `publish_tf:=false` (déjà paramétrable). `mesures.md`/`architecture.md` mis à jour.
+- 2026-12-19 — TP5/T11 réalisée (code) : `config/ekf_mur.yaml` (annexe B complétée) — `odom0_config` = vitesses (vx,vy,vyaw), `pose0_config` = x+yaw (pas y), `Q_X=5e-4`, `Q_Y=5e-4`, `Q_YAW=0.146`, `S0_YAW=0.01`, `base_link_frame=base_footprint`. Installé via `data_files` existant. Valeurs Q/S0 à confirmer avec relevé CFDL4/Ex5.
+- 2026-12-19 — TP5/T12 réalisée (code) : `enregistre_essai.py` (annexe C, exécutable `enregistre_essai`) et `trace_essai.py` (annexe D, script poste matplotlib). TP5 : tout le code livrable est écrit (T8→T12) ; reste les relevés et questions Q1–Q24 sur le robot réel.
 - 2026-12-19 — T7/Q22–Q24 : réponses finales. Q22 : l'odométrie est proprioceptive → aveugle à ses propres erreurs (glissement, sol), elle peut annoncer un carré fermé alors que le robot a dérivé ; recalage = capteur extéroceptif (LiDAR + SLAM). Q23 (★) : erreur de cap sur un carré ∝ Δe/e → +5 mm d'entraxe ⇒ ~15°, cas réel ~1,4 mm ⇒ ~4° (cohérent avec θodom/θréel). Q24 : synthèse topics/params/TF des 3 nœuds + 2 limites de l'odométrie (dérive non bornée, proprioceptive). **Réapplication** après un reset git qui avait effacé Q20–Q21 (YAML/etalonnage-t7/mesures revenus à 0,117). Test carré Ex 11 : bilans odométrie relevés (0,117 et 0,1156) ; colonne « Réel » non mesurée au sol, à compléter. Questions Q1–Q24 traitées.

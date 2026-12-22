@@ -12,8 +12,10 @@
   <xacro:property name="chassis_offset_z" value="0.0"/>
   <xacro:property name="caster_offset_x" value="-0.065"/>
   <xacro:property name="caster_radius" value="0.010"/>
-  <xacro:property name="laser_offset_x" value="0.0"/>
-  <xacro:property name="laser_offset_z" value="0.0"/>
+  <!-- Position du Hokuyo : estimation CAO Onshape (séance 5), provisoire, à affiner au ruban (Q4) -->
+  <xacro:property name="laser_offset_x" value="0.05"/>
+  <xacro:property name="laser_offset_y" value="-0.027"/>
+  <xacro:property name="laser_offset_z" value="0.10"/>
   <xacro:property name="laser_size_x" value="0.05"/>
   <xacro:property name="laser_size_y" value="0.05"/>
   <xacro:property name="laser_size_z" value="0.07"/>
@@ -89,7 +91,7 @@
   <joint name="laser_joint" type="fixed">
     <parent link="base_link"/>
     <child link="laser"/>
-    <origin xyz="${laser_offset_x} 0 ${laser_offset_z}" rpy="0 0 0"/>
+    <origin xyz="${laser_offset_x} ${laser_offset_y} ${laser_offset_z}" rpy="0 0 0"/>
   </joint>
 
 </robot>
