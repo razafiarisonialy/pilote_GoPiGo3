@@ -24,7 +24,7 @@
   <xacro:property name="base_mesh_xyz" value="0.047 -0.026 -0.03325"/>
   <xacro:property name="base_mesh_rpy" value="0 0 0"/>
   <xacro:property name="laser_mesh_xyz" value="0 0 0"/>
-  <xacro:property name="laser_mesh_rpy" value="0 0 ${-pi/2}"/>
+  <xacro:property name="laser_mesh_rpy" value="0 0 ${pi/2}"/>
 
   <material name="chassis_gris"><color rgba="0.72 0.72 0.75 1"/></material>
   <material name="roue_noire"><color rgba="0.12 0.12 0.12 1"/></material>
