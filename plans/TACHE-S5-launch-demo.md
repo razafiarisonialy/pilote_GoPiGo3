@@ -6,6 +6,9 @@
 ajoute sans rien enlever. Le speech garde donc ses commandes d'avance, et les launch s'y ajoutent. Reste la
 vérification sur le robot.
 
+**Ajustement (2026-12-22, demande de l'utilisateur)** : D1 montre aussi un tour sur place, lancé à la main dans le
+terminal 2 après la ligne droite (`forme:=rotation`, `tours:=1.0`). Aucun code ni launch modifié.
+
 ## Objectif
 Lancer chaque démonstration avec **une seule commande** sur le Pi, pour D1, D2 et D3. D4 est réalisée par un
 autre membre du groupe.

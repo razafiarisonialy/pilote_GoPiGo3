@@ -51,10 +51,16 @@ Ou en une seule commande, si `bringup` n'est **pas** déjà lancé :
 source ~/ros2_ws/install/setup.bash && ros2 launch gopigo3_driver d1_pilotage.launch.py
 ```
 
-> Il avance, puis il s'arrête tout seul.
->
+> Il avance, puis il s'arrête tout seul. Maintenant, je lui demande un tour complet sur place, vers la gauche.
+
+**Faire** (terminal 2, une fois le robot arrêté ; environ 13 s) **:**
+```bash
+ros2 run gopigo3_driver trajectoire --ros-args -p forme:=rotation -p tours:=1.0
+```
+
 > Voici ce qui se passe. Le nœud `trajectoire` publie un message `Twist` sur `/cmd_vel`. Nous utilisons deux
-> champs : `linear.x`, la vitesse vers l'avant, et `angular.z`, la vitesse de rotation.
+> champs : `linear.x`, la vitesse vers l'avant, et `angular.z`, la vitesse de rotation. Pour la ligne droite, seul
+> `linear.x` était utilisé. Pour le tour, seul `angular.z` : les deux roues tournent en sens opposé.
 >
 > Le driver reçoit ce message. Il calcule la vitesse de chaque roue avec le rayon et l'entraxe, puis il
 > l'envoie aux moteurs.
