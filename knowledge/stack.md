@@ -4,17 +4,17 @@
 
 - **Robot (Pi)** : GoPiGo3, Raspberry Pi, **Ubuntu Server 24.04** (sans écran), ROS 2 Jazzy **`ros-base`**. Bus **SPI** vers la carte.
   **Le workspace `~/ros2_ws` (le projet) vit ici** : compilation et exécution de **tous** les nœuds sur le Pi.
-- **PC de visualisation** : ROS 2 installé (avec `rviz2`), **pour la visualisation seulement**. **Pas de workspace, aucune compilation.**
+- **PC de visualisation** : ROS 2 installé (avec `rviz2`), **pour la visualisation seulement**. Workspace compilé aussi sur le PC (demandé par la fiche de soutenance) ; les nœuds du robot ne s'y lancent pas. Son nom peut différer (`~/ros2_wc` sur le PC actuel).
 - `ROS_DOMAIN_ID` **identique et déjà configuré** sur les deux → le PC voit sur le réseau les topics publiés par le Pi
   (`/robot_description`, `/odom`, `/tf`, `/tf_static`).
 - RViz affiche le modèle **sans** que le PC lance de `robot_state_publisher` : c'est le Pi qui publie `/robot_description` et la TF (cf. Q18).
-- Le **driver, l'odométrie et la trajectoire tournent sur le Pi** (le package `gopigo3_driver` n'est présent que là).
+- Le **driver, l'odométrie et la trajectoire tournent sur le Pi** (bibliothèque `gopigo3` et bus SPI présents seulement là).
 
 ## Workspace
 
 ```
 ~/ros2_ws/
-├── src/
+├── src/pilote_GoPiGo3/
 │   ├── gopigo3_description/
 │   └── gopigo3_driver/
 ├── build/   install/   log/      # générés, non versionnés
@@ -30,7 +30,9 @@
 | Package | Type | Contient | Dépendances d'exécution |
 |---------|------|----------|-------------------------|
 | `gopigo3_description` | ament_cmake | `urdf/ launch/ rviz/` installés dans `share/` | xacro, robot_state_publisher, joint_state_publisher_gui, rviz2 |
-| `gopigo3_driver` | ament_python | nœuds, `launch/ config/` dans `share/gopigo3_driver/` | rclpy, geometry_msgs, nav_msgs, sensor_msgs, tf2_ros, robot_state_publisher, xacro, gopigo3_description |
+| `gopigo3_driver` | ament_python | nœuds, `launch/ config/` dans `share/gopigo3_driver/` | rclpy, geometry_msgs, nav_msgs, sensor_msgs, tf2_ros, robot_state_publisher, xacro, gopigo3_description, python3-numpy |
+
+Les deux packages dépendent aussi de `launch` et `launch_ros` (fichiers launch).
 
 - ament_cmake pour la description : on y **installe des dossiers de données** (URDF/rviz),
   pas de code ; `install(DIRECTORY ... DESTINATION share/${PROJECT_NAME})` avant `ament_package()`.

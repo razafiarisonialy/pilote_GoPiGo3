@@ -45,8 +45,14 @@ class Ecouteur(Node):
 
 def main(args=None):
     rclpy.init(args=args)
-    rclpy.spin(Ecouteur())
-    rclpy.shutdown()
+    node = Ecouteur()
+    try:
+        rclpy.spin(node)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        node.destroy_node()
+        rclpy.try_shutdown()                          # sans erreur après Ctrl-C
 ```
 
 - Différence de deux instants → durée : `(t1 - t0).nanoseconds * 1e-9` (secondes).

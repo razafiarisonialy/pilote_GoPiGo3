@@ -70,4 +70,4 @@ def main(args=None):
     finally:
         node.arreter()
         node.destroy_node()
-        rclpy.shutdown()
+        rclpy.try_shutdown()
